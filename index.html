@@ -1513,7 +1513,7 @@ var bar=document.createElement("div");
 bar.className="ps-statusbar";
 bar.innerHTML='<span class="ps-sb-left"><span id="psStatusTab">পাসপোর্ট ছবি</span></span>'+
 '<span class="ps-sb-right"><span class="ps-sb-dot ps-sb-dot-a"></span><span class="ps-sb-dot ps-sb-dot-b"></span>'+
-'<span class="ps-sb-name">Midnight Indigo · Vanilla Cream</span></span>';
+'<span class="ps-sb-name">Shofiul Alam Tarek</span></span>';
 document.body.appendChild(bar);
 function syncWork(work,tool){
 if(work.dataset.psDefault)return;
@@ -1610,5 +1610,311 @@ background:linear-gradient(90deg,var(--ink-950) 0 72px,var(--ink) 72px calc(100%
 .ps-duo:has(.ps-second-open) .ps-second-open{grid-column:auto!important}
 }
 </style>
+
+<style id="prompt-tab-nid3d">
+/* ===== বসের নির্দেশ 2026-12-29: এনআইডি নমুনা ছবির জায়গায় ছোট 3D কার্ড আইকন
+   + চতুর্থ ট্যাব "prompt" (i বাটন ও prompt লেখা) ===== */
+/* পুরোনো নমুনা ছবি আর দেখা যাবে না — তার জায়গায় 3D আইকন */
+.nid-duo .nid-side .upload-box img.nid-sample{display:none!important}
+.nid-duo .nid-side .upload-box .nid-3d{grid-column:1/-1;justify-self:center;display:block;
+width:80px!important;height:auto;margin:8px auto 2px;padding:0;background:transparent!important;
+border:none!important;box-shadow:none!important;pointer-events:none;-webkit-user-select:none;user-select:none;
+transform:perspective(420px) rotateX(7deg) rotateY(-9deg);
+filter:drop-shadow(0 10px 12px rgba(20,26,46,.38))}
+.nid-duo .nid-side .upload-box .nid-3d svg{display:block;width:100%;height:auto}
+@media (max-width:899px){.nid-duo .nid-side .upload-box .nid-3d{width:72px!important;margin-top:6px}}
+
+/* prompt ট্যাব খোলা থাকলে বাকি সেকশন লুকানো (React-এর hidden অবস্থা ছোঁয়া হয় না) */
+body.prompt-open .studio-main>section:not(#promptSection){display:none!important}
+#promptSection[hidden]{display:none!important}
+#promptSection:not([hidden]){display:grid!important;place-items:center;flex:1 1 auto;min-height:0;
+overflow-y:auto;padding:20px 14px calc(24px + var(--safe-b,0px));box-sizing:border-box;width:100%}
+.prompt-card{width:min(620px,100%);box-sizing:border-box;background:var(--cream);color:var(--ink);
+border:1px solid rgba(33,40,66,.35);border-radius:6px;padding:18px 20px 20px;
+box-shadow:0 26px 52px -18px rgba(0,0,0,.65);font-family:var(--font-sans)}
+.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+margin:-18px -20px 14px;padding:10px 14px;background:var(--ink);border-bottom:1px solid var(--line);
+border-radius:6px 6px 0 0}
+.prompt-head h2{margin:0;color:var(--cream);font-size:15px;font-weight:700;letter-spacing:.3px}
+.prompt-head h2::before{content:"✦ ";color:var(--cream)}
+.prompt-info{flex:none;width:28px;height:28px;min-width:28px;min-height:28px;border-radius:999px;
+border:1px solid var(--cream-faint);background:transparent;color:var(--cream);cursor:pointer;
+font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:15px;line-height:1;
+display:flex;align-items:center;justify-content:center;padding:0}
+.prompt-info:hover{background:var(--cream);color:var(--ink)}
+.prompt-text{font-size:16.5px;line-height:1.85;font-weight:600}
+.prompt-text p{margin:0}
+.prompt-swatch{display:inline-block;width:13px;height:13px;border-radius:3px;background:#00BADB;
+border:1px solid rgba(33,40,66,.45);margin-left:7px;vertical-align:-1px}
+.prompt-copy{margin-top:16px;min-height:42px;padding:9px 20px;border-radius:6px;cursor:pointer;
+background:var(--ink);color:var(--cream);border:1px solid var(--ink);
+font-family:var(--font-sans);font-size:14.5px;font-weight:700;
+display:inline-flex;align-items:center;gap:8px}
+.prompt-copy svg{width:16px;height:16px;flex:none}
+.prompt-copy:hover{filter:brightness(1.12)}
+.prompt-copy:active{transform:scale(.98)}
+@media (max-width:899px){
+.prompt-text{font-size:15.5px;line-height:1.8}
+.prompt-card{padding:16px 16px 18px}
+.prompt-head{margin:-16px -16px 12px}
+/* চারটি ট্যাব ফোনে এক লাইনে ধরতে লেখা/আইকন একটু ছোট */
+.studio-main .studio-tab{font-size:11.5px!important;gap:4px!important;padding:6px 2px!important}
+.studio-main .studio-tab svg{width:13px!important;height:13px!important}
+}
+@media (max-width:380px){.studio-main .studio-tab{font-size:11px!important}}
+@media (prefers-reduced-motion:reduce){.prompt-copy{transition:none}}
+</style>
+<script>
+(function(){
+var PROMPT_TEXT="- পাসপোর্ট সাইজের স্টুডিও ছবি\n- ব্যাকগ্রাউন্ড: #00BADB\n- পোশাকের উজ্জ্বলতা নিয়ন্ত্রিত\n- আসল মুখের গঠন, দাড়ি ও চুলের বৈশিষ্ট্য বজায় রাখা\n- সামনে তাকানো, পরিষ্কার ছবি।";
+var promptOpen=false;
+
+/* ---------- এনআইডি 3D কার্ড আইকন (সামনে / পেছনে) ---------- */
+function cardShell(id,inner){
+return '<svg viewBox="0 0 88 58" role="img" aria-hidden="true" focusable="false">'
++'<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1">'
++'<stop offset="0" stop-color="#343f63"/><stop offset=".55" stop-color="#212842"/>'
++'<stop offset="1" stop-color="#141a2e"/></linearGradient></defs>'
++'<ellipse cx="44" cy="54" rx="30" ry="3.2" fill="rgba(20,26,46,.28)"/>'
++'<rect x="10" y="3" width="72" height="44" rx="7" fill="#4a567e"/>'
++'<path d="M6 47h72l4-4v4a7 7 0 0 1-7 7H13a7 7 0 0 1-7-7z" fill="#141a2e" opacity=".55"/>'
++'<rect x="6" y="7" width="72" height="44" rx="7" fill="url(#'+id+')" stroke="rgba(240,231,213,.55)" stroke-width="1.2"/>'
++inner
++'<polygon points="6,7 38,7 20,51 6,51" fill="rgba(255,255,255,.10)"/>'
++'</svg>';
+}
+var FRONT=cardShell("nidGradF",
+'<rect x="12" y="14" width="21" height="28" rx="3" fill="rgba(240,231,213,.14)" stroke="rgba(240,231,213,.6)"/>'
++'<circle cx="22.5" cy="23" r="5.5" fill="#F0E7D5"/>'
++'<path d="M14.5 40c1.6-5 4.6-7.5 8-7.5s6.4 2.5 8 7.5z" fill="#F0E7D5"/>'
++'<rect x="39" y="16" width="31" height="4.4" rx="2.2" fill="#F0E7D5"/>'
++'<rect x="39" y="24.5" width="24" height="3.6" rx="1.8" fill="rgba(240,231,213,.65)"/>'
++'<rect x="39" y="32" width="27" height="3.6" rx="1.8" fill="rgba(240,231,213,.45)"/>'
++'<path d="M68 38.5l1.3 3.2 3.2 1.3-3.2 1.3L68 47.5l-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#F0E7D5"/>');
+var BACK=cardShell("nidGradB",
+'<rect x="6" y="13" width="72" height="9" fill="#F0E7D5"/>'
++'<rect x="13" y="28" width="15" height="11.5" rx="2.5" fill="none" stroke="#F0E7D5" stroke-width="1.6"/>'
++'<path d="M13 33.7h15M20.5 28v11.5" stroke="rgba(240,231,213,.7)" stroke-width="1.2"/>'
++'<rect x="34" y="29" width="20" height="3.4" rx="1.7" fill="rgba(240,231,213,.65)"/>'
++'<rect x="34" y="36" width="15" height="3.4" rx="1.7" fill="rgba(240,231,213,.45)"/>'
++'<g fill="#F0E7D5"><rect x="60" y="28" width="5" height="5"/><rect x="67" y="28" width="3" height="3"/>'
++'<rect x="60" y="35" width="3" height="3"/><rect x="65" y="34" width="5" height="5"/>'
++'<rect x="72" y="33" width="3" height="3"/><rect x="71" y="40" width="4" height="4"/></g>');
+var ICONS=[FRONT,BACK];
+var LABELS=["এনআইডি কার্ডের সামনের দিক","এনআইডি কার্ডের পেছনের দিক"];
+
+function ensureNidIcons(){
+var sides=document.querySelectorAll(".nid-duo > .nid-side");
+for(var i=0;i<sides.length&&i<2;i++){
+var box=sides[i].querySelector(".upload-box");
+if(!box)continue;
+var old=box.querySelector("img.nid-sample");
+if(old)old.remove();
+if(box.querySelector(".nid-3d"))continue;
+var d=document.createElement("div");
+d.className="nid-sample nid-3d";
+d.setAttribute("role","img");
+d.setAttribute("aria-label",LABELS[i]);
+d.innerHTML=ICONS[i];
+var stack=box.querySelector(".upload-stack");
+if(stack){box.insertBefore(d,stack);}else{box.appendChild(d);}
+}
+}
+
+/* ---------- prompt ট্যাব ও সেকশন ---------- */
+var promptBtn=null,promptSec=null;
+function buildPrompt(){
+promptBtn=document.createElement("button");
+promptBtn.type="button";
+promptBtn.id="promptTab";
+promptBtn.className="studio-tab prompt-tab";
+promptBtn.setAttribute("aria-pressed","false");
+promptBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg><span>prompt</span>';
+promptBtn.addEventListener("click",function(){setPrompt(true);});
+
+promptSec=document.createElement("section");
+promptSec.id="promptSection";
+promptSec.setAttribute("aria-label","prompt");
+promptSec.hidden=true;
+promptSec.innerHTML='<div class="prompt-card">'
++'<div class="prompt-head"><h2>prompt</h2>'
++'<button type="button" class="prompt-info" aria-label="নিয়ম ও নির্দেশনা দেখুন" aria-haspopup="dialog">i</button></div>'
++'<div class="prompt-text">'
++'<p>- পাসপোর্ট সাইজের স্টুডিও ছবি</p>'
++'<p>- ব্যাকগ্রাউন্ড: #00BADB<span class="prompt-swatch" aria-hidden="true"></span></p>'
++'<p>- পোশাকের উজ্জ্বলতা নিয়ন্ত্রিত</p>'
++'<p>- আসল মুখের গঠন, দাড়ি ও চুলের বৈশিষ্ট্য বজায় রাখা</p>'
++'<p>- সামনে তাকানো, পরিষ্কার ছবি।</p>'
++'</div>'
++'<button type="button" class="prompt-copy">'
++'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
++'<span>কপি করুন</span></button>'
++'</div>';
+promptSec.querySelector(".prompt-info").addEventListener("click",function(){
+var fab=document.getElementById("infoFab");
+if(fab)fab.click();
+});
+var copyBtn=promptSec.querySelector(".prompt-copy");
+copyBtn.addEventListener("click",function(){
+var label=copyBtn.querySelector("span");
+function done(ok){
+label.textContent=ok?"কপি হয়েছে ✓":"লেখাটা সিলেক্ট করে কপি করুন";
+if(!ok){
+var range=document.createRange();
+range.selectNodeContents(promptSec.querySelector(".prompt-text"));
+var sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+}
+setTimeout(function(){label.textContent="কপি করুন";},2400);
+}
+function fallback(){
+try{
+var ta=document.createElement("textarea");
+ta.value=PROMPT_TEXT;ta.style.position="fixed";ta.style.opacity="0";
+document.body.appendChild(ta);ta.focus();ta.select();
+var ok=document.execCommand("copy");ta.remove();done(!!ok);
+}catch(e){done(false);}
+}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(PROMPT_TEXT).then(function(){done(true);},fallback);
+}else{fallback();}
+});
+}
+function setPressed(btn,val){
+if(btn&&btn.getAttribute("aria-pressed")!==val)btn.setAttribute("aria-pressed",val);
+}
+function applyPrompt(){
+document.body.classList.toggle("prompt-open",promptOpen);
+if(promptSec&&promptSec.hidden===promptOpen)promptSec.hidden=!promptOpen;
+setPressed(promptBtn,promptOpen?"true":"false");
+if(promptOpen){
+var tabs=document.querySelectorAll(".studio-tab:not(.prompt-tab)");
+for(var i=0;i<tabs.length;i++)setPressed(tabs[i],"false");
+}
+}
+function setPrompt(open,clickedTab){
+promptOpen=open;
+applyPrompt();
+if(!open&&clickedTab){
+var tabs=document.querySelectorAll(".studio-tab:not(.prompt-tab)");
+for(var i=0;i<tabs.length;i++)setPressed(tabs[i],tabs[i]===clickedTab?"true":"false");
+}
+}
+/* prompt খোলা অবস্থায় অন্য ট্যাবে ক্লিক: prompt বন্ধ, বাকিটা আগের মতোই চলবে */
+document.addEventListener("click",function(e){
+if(!promptOpen)return;
+var t=e.target.closest?e.target.closest(".studio-tab:not(.prompt-tab)"):null;
+if(t)setPrompt(false,t);
+},true);
+
+function ensurePrompt(){
+var main=document.querySelector(".studio-main");
+var navDiv=document.querySelector(".studio-nav > div");
+if(!main||!navDiv)return;
+if(!promptBtn)buildPrompt();
+if(!document.getElementById("promptTab")){
+var tabs=navDiv.querySelectorAll(".studio-tab:not(.prompt-tab)");
+var last=tabs[tabs.length-1];
+if(last&&last.parentNode===navDiv){navDiv.insertBefore(promptBtn,last.nextSibling);}
+else{navDiv.appendChild(promptBtn);}
+}
+if(!document.getElementById("promptSection")){main.appendChild(promptSec);}
+applyPrompt();
+}
+function scan(){ensureNidIcons();ensurePrompt();}
+scan();
+var mo=new MutationObserver(function(){scan();});
+mo.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-pressed","hidden"]});
+})();
+</script>
+<style id="doc-crop-fix">
+/* ===== বসের নির্দেশ 2026-12-29: ডকুমেন্ট ক্রপ ঠিক + ওপরের i বাটন সরানো =====
+   সমস্যা ছিল: ডেস্কটপে .quad-editor-এর position:static হয়ে যাওয়ায়
+   ভেতরের ছবি/কোণা পুরো ওয়ার্কস্পেস জুড়ে ছড়িয়ে পড়ত, রিসেট বার
+   ক্রপ+আউটপুট দুই কলাম জুড়ে ছবির ওপর উঠত, আর ডান প্যানেলের বাটন
+   গ্রিডের উচ্চতায় টেনে বিশাল হয়ে যেত। */
+/* একদম ওপরের i বাটন আর থাকবে না (prompt ট্যাবের i আগের মতোই থাকবে;
+   নিয়মের প্যানেল prompt-এর i থেকেই খুলবে) */
+#shopHead .info-fab,.shop-topline .info-fab{display:none!important}
+/* স্ট্যাটাস বারে নাম ফোনেও দেখা যাবে */
+@media (max-width:899px){.ps-statusbar .ps-sb-name{display:inline!important}}
+
+/* ডান প্যানেলের বাটন: স্বাভাবিক কমপ্যাক্ট মাপ, টেনে বড় হবে না */
+.doc-work .doc-tools,.doc-work .doc-clean{align-content:flex-start!important}
+.doc-work .doc-tools>button{flex:1 1 42%!important;height:40px!important;max-height:40px!important;min-height:40px!important}
+.doc-work .doc-clean>button{max-height:44px!important}
+.doc-work .doc-clean{align-items:flex-start!important;flex-wrap:wrap!important}
+.doc-work .doc-clean::before{flex:1 1 100%!important}
+.doc-work .doc-download{align-items:flex-start!important;align-content:flex-start!important}
+.doc-work .doc-download>button{height:44px!important;max-height:44px!important;min-height:44px!important}
+
+/* ---------- কম্পিউটার / ল্যান্ডস্কেপ ---------- */
+@media (min-width:900px){
+/* ক্রপ কলাম আউটপুটের চেয়ে একটু চওড়া — চওড়া ডকুমেন্টও বড় দেখাবে */
+.doc-work.rail-on,.doc-work{grid-template-columns:72px minmax(0,1.3fr) minmax(0,.9fr) 300px!important}
+/* এডিটর নিজের বাক্সেই আটকানো: ছবি/কোণা বাক্সের বাইরে যাবে না */
+.doc-work.rail-on .quad-editor{position:relative!important;left:auto!important;top:auto!important;
+transform:none!important;overflow:hidden!important;
+max-width:calc(100% - 28px)!important;max-height:100%!important;margin-inline:auto!important}
+.doc-work.rail-on .quad-editor>img,.doc-work.rail-on .quad-editor>svg{
+position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+/* রিসেট শুধু ডান ডকের ওপরে — ছবির ওপর বার হয়ে উঠবে না */
+.doc-work.rail-on>.doc-reset-row,.doc-work>.doc-reset-row{grid-area:auto!important;
+grid-column:4!important;grid-row:1!important;position:static!important;
+display:flex;justify-content:flex-end;padding:10px 14px 0;
+background:var(--dock);border-left:1px solid var(--line)}
+/* স্ট্যাটাস লেখা নিজের সারিতে, ছবির ওপরে নয় */
+.doc-work.rail-on>p{grid-column:2!important;grid-row:3!important;position:static!important;z-index:5}
+/* আউটপুট ক্রপের পাশাপাশি, নিজের কলামে আটকানো */
+.doc-work.rail-on .doc-output{grid-column:3!important;grid-row:2/4!important;
+position:static!important;min-height:0;overflow:hidden}
+.doc-work.rail-on .doc-output>div{min-height:0}
+.doc-work.rail-on .doc-output img{max-height:calc(100dvh - 275px)!important;max-width:100%!important;object-fit:contain}
+/* প্যানেল ডকের ভেতরে, ওপর থেকে শুরু */
+.doc-work.rail-on .doc-tools,.doc-work.rail-on .doc-size,.doc-work.rail-on .doc-clean,
+.doc-work.rail-on .doc-download{grid-column:4!important;grid-row:2!important;
+align-self:stretch;overflow-y:auto}
+.doc-work.rail-on .doc-other{grid-column:4!important;grid-row:3!important}
+}
+
+/* ---------- ফোন ---------- */
+@media (max-width:899px){
+/* এডিটরের আসল উচ্চতা অনুযায়ী স্ট্যাটাস ও আউটপুট বসবে (--doc-eh JS বসায়) */
+.doc-work.rail-on .quad-editor{max-height:calc((100dvh - 250px)*.52)!important}
+.doc-work.rail-on>p{top:calc(40px + var(--doc-eh,calc((100dvh - 250px)*.52)) + 6px)!important}
+.doc-work.rail-on .doc-output{top:calc(40px + var(--doc-eh,calc((100dvh - 250px)*.52)) + 44px)!important}
+.doc-work.rail-on .doc-output img{max-height:100%!important;max-width:100%!important;object-fit:contain}
+}
+</style>
+<script>
+(function(){
+/* ফোনে ডকুমেন্ট ছবি দিলে প্যানেল নিজে থেকে খুলে আউটপুট ঢাকবে না —
+   টুল আইকনে চাপ দিলেই খুলবে। এডিটরের উচ্চতা মেপে --doc-eh বসানো হয়
+   যাতে স্ট্যাটাস/আউটপুট ঠিক ছবির নিচে থাকে, ফাঁক বা ওভারল্যাপ নয়। */
+function scan(){
+var works=document.querySelectorAll(".doc-work.rail-on");
+for(var i=0;i<works.length;i++){
+var w=works[i];
+if(window.innerWidth<900&&!w.dataset.docMobileInit&&w.getAttribute("data-tool")==="tools"){
+w.dataset.docMobileInit="1";
+w.setAttribute("data-tool","");
+var btns=w.querySelectorAll(":scope > .tool-rail .tool-rail-btn");
+for(var j=0;j<btns.length;j++)btns[j].setAttribute("aria-expanded","false");
+}
+var q=w.querySelector(".quad-editor");
+if(q){
+var h=Math.round(q.getBoundingClientRect().height);
+if(h>0&&Math.abs(h-(parseFloat(w.style.getPropertyValue("--doc-eh"))||0))>1){
+w.style.setProperty("--doc-eh",h+"px");
+}
+}
+}
+}
+scan();
+var mo=new MutationObserver(function(){scan();});
+mo.observe(document.documentElement,{childList:true,subtree:true});
+window.addEventListener("resize",scan);
+window.addEventListener("orientationchange",function(){setTimeout(scan,60);});
+})();
+</script>
 </body>
 </html>
