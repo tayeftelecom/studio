@@ -62,6 +62,12 @@
      নিচে নয় — সাইডবারে "ছবি ঠিক করুন" গ্রুপে, ব্যাকগ্রাউন্ড
      পরিষ্কারের মান/ছবির মাপ/ব্যাকগ্রাউন্ডের রঙের ঠিক ওপরে
      (ব্রাশের মাপ ও "মোছা ফেরত নিন"-সহ) — বসের নির্দেশ 2026-12-29।
+     ওপরের নামের লাইন (তায়েফ টেলিকম এন্ড স্টুডিও + i) ও তিনটি কার্ড
+     ট্যাব স্ক্রল করলেও উপরে আটকে (sticky) থাকবে; পাশের টুল গ্রুপগুলো
+     (ছবি ঠিক করুন/পরিষ্কার মান/ছবির মাপ/রঙ/উজ্জ্বলতা/ডাউনলোড) আইকন
+     বাটন — আইকনে ক্লিক করলে শুধু সেই গ্রুপের প্যানেল খুলবে, আবার
+     ক্লিক করলে বন্ধ, অন্য আইকনে গেলে বদলে যাবে (ডকুমেন্টেও একই;
+     ফোনে আইকন সারি উপরে, প্যানেল নিচে) — বসের নির্দেশ 2026-12-29।
   2. এনআইডি কার্ড — সামনের দিক ও পেছনের দিক পাশাপাশি (ছোট স্ক্রিনে
      উপর-নিচে); ছবি দিলে চার কোণা অটো-ডিটেক্ট,
      কার্ডের মাপে (অনুপাত ~1.586) সোজা করে A4 পেজে উপর-নিচে সাজানো।
@@ -721,5 +727,159 @@ border-color:#fff!important;box-shadow:0 24px 44px -16px rgba(0,0,0,.9),0 0 0 3p
 .ps-brush{color:#c9ecff!important}
 @media (max-width:700px){.ps-quick-btn{min-height:42px;font-size:13.5px}}
 </style>
+<style id="sticky-tabs-icon-rail">
+/* ===== উপরে আটকানো নাম+ট্যাব ও পাশে আইকন টুল (বসের নির্দেশ 2026-12-29) =====
+   স্ক্রল করলেও নামের লাইন ও তিনটি কার্ড ট্যাব উপরে স্থির থাকবে।
+   পাশের গ্রুপগুলো আইকন বাটন: ক্লিক করলে শুধু সেই প্যানেল খুলবে। */
+:root{--stick-top:var(--header-height,0px);--topline-h:44px;--stick-h:132px}
+.studio-main #shopHead{position:sticky;top:var(--stick-top);z-index:41;
+margin-inline:-12px!important;padding-inline:12px;
+background:rgba(4,18,46,.94);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.shop-topline{height:var(--topline-h);padding:0 2px!important;box-sizing:border-box}
+.studio-main .studio-nav{position:sticky!important;top:calc(var(--stick-top) + var(--topline-h));z-index:40;
+background:rgba(4,18,46,.94);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+border-bottom:1px solid rgba(56,189,248,.22);box-shadow:0 22px 34px -22px rgba(0,0,0,.9)}
+@media (max-width:899px){.studio-main #shopHead{margin-inline:-10px!important;padding-inline:10px}}
+/* ফোনে ট্যাব তিনটি পাশাপাশি সরু কার্ড — আটকে থাকলেও জায়গা কম নেবে */
+@media (max-width:700px){
+:root{--stick-h:112px}
+.studio-nav>div{flex-direction:row!important;gap:8px!important}
+.studio-tab{flex:1 1 0;width:auto;min-height:54px!important;padding:8px 6px!important;
+border-radius:18px!important;font-size:13.5px!important;line-height:1.25;gap:7px!important;justify-content:center!important}
+.studio-tab::after{display:none!important}
+.studio-tab::before{width:84px;height:84px;border-width:16px;right:-30px}
+.studio-tab svg{width:18px!important;height:18px!important;padding:7px;border-radius:11px}
+}
+@media (max-width:380px){.studio-tab{font-size:12.5px!important}}
+
+/* আইকন রেল: আইকন + ছোট নাম, সক্রিয়টা গ্রেডিয়েন্ট */
+.tool-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.doc-work .tool-rail{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tool-rail-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+min-height:60px;padding:9px 4px;border-radius:18px;background:rgba(8,26,61,.86);color:#c9ecff;
+border:1px solid rgba(56,189,248,.38);font-family:var(--font-sans);font-size:12px;font-weight:700;
+line-height:1.25;text-align:center;cursor:pointer;
+box-shadow:0 14px 28px -18px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.10)}
+.tool-rail-btn svg{width:23px;height:23px;flex:none}
+.tool-rail-btn:active{transform:scale(.97)}
+.tool-rail-btn[aria-expanded="true"]{background:var(--grad-bp);color:#fff;border-color:rgba(255,255,255,.65);
+box-shadow:0 16px 30px -14px rgba(124,58,237,.85),inset 0 1px 0 rgba(255,255,255,.35)}
+.tool-rail-btn[data-tool="download"][aria-expanded="true"]{background:var(--grad-tg);
+box-shadow:0 16px 30px -14px rgba(5,150,105,.85),inset 0 1px 0 rgba(255,255,255,.35)}
+.ps-work:not(:has(.tool-group))>.tool-rail,.doc-work:not(:has(.doc-tools))>.tool-rail{display:none!important}
+
+/* শুধু বাছা আইকনের প্যানেল দেখা যাবে */
+.ps-work.rail-on .tool-group,.ps-work.rail-on .ps-output-info,
+.ps-work.rail-on .ps-download,.ps-work.rail-on .ps-other{display:none!important}
+.ps-work.rail-on[data-tool="quick"] .ps-quick,
+.ps-work.rail-on[data-tool="quality"] .ps-quality,
+.ps-work.rail-on[data-tool="size"] .ps-size,
+.ps-work.rail-on[data-tool="color"] .ps-color,
+.ps-work.rail-on[data-tool="adjust"] .ps-adjust{display:block!important}
+.ps-work.rail-on[data-tool="download"] .ps-output-info{display:block!important}
+.ps-work.rail-on[data-tool="download"] .ps-download,
+.ps-work.rail-on[data-tool="download"] .ps-other{display:flex!important}
+.doc-work.rail-on .doc-tools,.doc-work.rail-on .doc-size,.doc-work.rail-on .doc-clean,
+.doc-work.rail-on .doc-download,.doc-work.rail-on .doc-other{display:none!important}
+.doc-work.rail-on[data-tool="tools"] .doc-tools{display:flex!important}
+.doc-work.rail-on[data-tool="size"] .doc-size{display:block!important}
+.doc-work.rail-on[data-tool="clean"] .doc-clean{display:flex!important}
+.doc-work.rail-on[data-tool="download"] .doc-download,
+.doc-work.rail-on[data-tool="download"] .doc-other{display:flex!important}
+
+/* কম্পিউটার: প্রিভিউ | আইকন রেল | প্যানেল — রেল ও প্রিভিউ আটকে থাকে */
+@media (min-width:900px){
+.ps-work.rail-on{grid-template-columns:minmax(0,1fr) 84px 304px}
+.ps-work.rail-on>*:not(.ps-stage):not(.tool-rail){grid-column:3}
+.ps-work.rail-on>.tool-rail{grid-column:2;grid-row:1/span 24;align-self:start;position:sticky;
+top:calc(var(--stick-top) + var(--stick-h) + 10px);display:flex;flex-direction:column}
+.ps-stage{top:calc(var(--stick-top) + var(--stick-h) + 10px)}
+.ps-stage canvas{max-height:calc(100dvh - var(--stick-h) - 84px)}
+.doc-work.rail-on{grid-template-columns:minmax(0,1fr) 84px 304px;
+grid-template-areas:none;grid-template-rows:auto auto auto 1fr auto auto}
+.doc-work.rail-on .quad-editor{grid-area:auto;grid-column:1;grid-row:1/span 6;align-self:start}
+.doc-work.rail-on .doc-reset-row{grid-area:auto;grid-column:2/4;grid-row:1}
+.doc-work.rail-on>.tool-rail{grid-area:auto;grid-column:2;grid-row:2/span 5;align-self:start;position:sticky;
+top:calc(var(--stick-top) + var(--stick-h) + 10px);display:flex;flex-direction:column}
+.doc-work.rail-on .doc-tools,.doc-work.rail-on .doc-size,
+.doc-work.rail-on .doc-clean,.doc-work.rail-on .doc-download{grid-area:auto;grid-column:3;grid-row:2;align-self:start}
+.doc-work.rail-on .doc-other{grid-area:auto;grid-column:3;grid-row:3;align-self:start}
+.doc-work.rail-on>p{grid-area:auto;grid-column:1;grid-row:7}
+.doc-work.rail-on .doc-output{grid-area:auto;grid-column:1;grid-row:8}
+.tool-rail-btn{min-height:64px;font-size:11.5px;padding:8px 2px}
+}
+@media (min-width:1150px){
+.ps-work.rail-on{grid-template-columns:minmax(0,1fr) 88px 336px}
+.doc-work.rail-on{grid-template-columns:minmax(0,1fr) 88px 336px}
+}
+@media (max-width:899px){.tool-rail-btn{min-height:58px}}
+</style>
+<script>
+(function(){
+function svg(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
+var ICONS={
+sliders:svg('<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>'),
+sparkles:svg('<path d="M11 4l1.7 4.8 4.8 1.7-4.8 1.7L11 17l-1.7-4.8-4.8-1.7 4.8-1.7z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>'),
+ruler:svg('<rect x="3" y="9" width="18" height="6" rx="1.5"/><path d="M7 9v3M11 9v3M15 9v3"/>'),
+drop:svg('<path d="M12 3.5c3.5 4.2 6 7.6 6 10.5a6 6 0 1 1-12 0c0-2.9 2.5-6.3 6-10.5z"/>'),
+sun:svg('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/>'),
+download:svg('<path d="M12 4v11M7 10.5l5 5 5-5"/><path d="M4.5 19.5h15"/>'),
+crop:svg('<path d="M7 3v13a1 1 0 0 0 1 1h13"/><path d="M3 7h13a1 1 0 0 1 1 1v13"/>')};
+var PS=[["quick","ঠিক করুন","ছবি ঠিক করুন","sliders"],
+["quality","পরিষ্কার মান","ব্যাকগ্রাউন্ড পরিষ্কারের মান","sparkles"],
+["size","ছবির মাপ","ছবির মাপ","ruler"],
+["color","রঙ","ব্যাকগ্রাউন্ডের রঙ","drop"],
+["adjust","উজ্জ্বলতা","উজ্জ্বলতা ও ছবি সাজান","sun"],
+["download","ডাউনলোড","আউটপুট ও ডাউনলোড","download"]];
+var DOC=[["tools","ঠিক করুন","ডকুমেন্ট ঠিক করুন","crop"],
+["size","মাপ","ডকুমেন্টের মাপ","ruler"],
+["clean","পরিষ্কার","লেখা পরিষ্কার ও কাগজ সাদা","sparkles"],
+["download","ডাউনলোড","ডাউনলোড","download"]];
+function sync(work){
+var t=work.getAttribute("data-tool")||"";
+var btns=work.querySelectorAll(":scope > .tool-rail .tool-rail-btn");
+for(var i=0;i<btns.length;i++){btns[i].setAttribute("aria-expanded",btns[i].dataset.tool===t?"true":"false");}
+}
+function setTool(work,t){work.setAttribute("data-tool",t);sync(work);}
+function makeRail(work,items,anchorSel){
+var rail=work.querySelector(":scope > .tool-rail");
+if(!rail){
+rail=document.createElement("div");
+rail.className="tool-rail";
+rail.setAttribute("role","group");
+rail.setAttribute("aria-label","টুল বাছুন");
+items.forEach(function(it){
+var b=document.createElement("button");
+b.type="button";
+b.className="tool-rail-btn";
+b.dataset.tool=it[0];
+b.title=it[2];
+b.setAttribute("aria-label",it[2]);
+b.innerHTML=ICONS[it[3]]+"<span>"+it[1]+"</span>";
+b.addEventListener("click",function(){
+var cur=work.getAttribute("data-tool");
+setTool(work,cur===it[0]?"":it[0]);
+});
+rail.appendChild(b);
+});
+}
+var anchor=work.querySelector(anchorSel);
+if(anchor&&rail.nextElementSibling!==anchor){work.insertBefore(rail,anchor);}
+if(!work.classList.contains("rail-on")){
+work.classList.add("rail-on");
+setTool(work,items[0][0]);
+}else{sync(work);}
+}
+function scan(){
+var ps=document.querySelectorAll(".ps-work");
+for(var i=0;i<ps.length;i++){if(ps[i].querySelector(".ps-quick"))makeRail(ps[i],PS,":scope > .ps-quick");}
+var dc=document.querySelectorAll(".doc-work");
+for(var j=0;j<dc.length;j++){if(dc[j].querySelector(".doc-tools"))makeRail(dc[j],DOC,":scope > .doc-tools");}
+}
+scan();
+var mo=new MutationObserver(function(){scan();});
+mo.observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
