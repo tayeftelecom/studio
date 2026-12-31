@@ -1916,5 +1916,552 @@ window.addEventListener("resize",scan);
 window.addEventListener("orientationchange",function(){setTimeout(scan,60);});
 })();
 </script>
+<style id="pdf-tool">
+/* ===== বসের নির্দেশ 2026-12-31: নতুন ট্যাব "pdf" (ডকুমেন্ট ক্রপ ও prompt-এর মাঝে)
+   JPG/PNG ছবি থেকে PDF — পুরো কাজ ব্রাউজারেই, কোথাও আপলোড হয় না।
+   ডিজাইন আগের মতোই Midnight Indigo #212842 + Vanilla Cream #F0E7D5। */
+body.pdf-open{overflow:hidden!important}
+body.pdf-open .studio-main{height:100dvh;box-sizing:border-box;overflow:hidden;
+display:flex;flex-direction:column;padding-bottom:calc(var(--status-h) + 6px)!important}
+body.pdf-open .studio-main>section:not(#pdfSection){display:none!important}
+#pdfSection[hidden]{display:none!important}
+#pdfSection:not([hidden]){flex:1 1 auto;min-height:0;display:flex;width:100%;
+box-sizing:border-box;font-family:var(--font-sans);color:var(--cream)}
+.pdf-wrap{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 300px;width:100%}
+.pdf-main{min-height:0;overflow-y:auto;padding:16px 18px 22px;box-sizing:border-box}
+.pdf-upload{max-width:620px;margin:0 auto;background:var(--ink-900);
+border:1.5px dashed var(--cream-faint);border-radius:8px;padding:18px;text-align:center;
+box-sizing:border-box}
+.pdf-upload.pdf-drag{border-color:var(--cream);background:var(--ink-700)}
+.pdf-upload-icon{width:52px;height:52px;margin:0 auto 10px;border-radius:8px;
+background:var(--cream);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.pdf-upload-icon svg{width:28px;height:28px}
+.pdf-upload h2{margin:0;font-size:19px;line-height:1.4;color:var(--cream)}
+.pdf-upload p{margin:5px 0 0;font-size:13px;line-height:1.6;color:var(--cream-dim)}
+.pdf-upload-btns{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.pdf-btn{min-height:42px;padding:9px 16px;border-radius:6px;cursor:pointer;
+font-family:var(--font-sans);font-size:14px;font-weight:700;
+display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box}
+.pdf-btn svg{width:16px;height:16px;flex:none}
+.pdf-btn-cream{background:var(--cream);color:var(--ink);border:1px solid var(--cream)}
+.pdf-btn-ghost{background:transparent;color:var(--cream);border:1px solid var(--cream-faint)}
+.pdf-btn-ghost:hover{background:var(--ink-600)}
+.pdf-btn:active{transform:scale(.98)}
+.pdf-btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.pdf-list-head{max-width:980px;margin:18px auto 10px;display:flex;align-items:center;
+justify-content:space-between;gap:10px}
+.pdf-list-head p{margin:0;font-size:13.5px;font-weight:700;color:var(--cream)}
+.pdf-clear{min-height:34px;padding:6px 13px;font-size:12.5px}
+.pdf-grid{max-width:980px;margin:0 auto;display:grid;
+grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.pdf-empty{max-width:620px;margin:16px auto 0;text-align:center;font-size:13px;
+line-height:1.7;color:var(--cream-dim)}
+.pdf-card{background:var(--cream);color:var(--ink);border-radius:8px;overflow:hidden;
+border:1px solid rgba(33,40,66,.35);box-shadow:0 14px 28px -14px rgba(0,0,0,.6)}
+.pdf-card.pdf-dragging{opacity:.45}
+.pdf-thumb{position:relative;background:#fff;height:132px;display:flex;
+align-items:center;justify-content:center}
+.pdf-thumb img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.pdf-page-no{position:absolute;left:8px;top:8px;background:var(--ink);color:var(--cream);
+font-size:11.5px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px}
+.pdf-card-info{padding:8px 10px 4px}
+.pdf-card-name{margin:0;font-size:12.5px;font-weight:700;line-height:1.45;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdf-card-meta{margin:1px 0 0;font-size:11.5px;color:rgba(33,40,66,.68)}
+.pdf-card-btns{display:flex;gap:6px;padding:7px 10px 10px}
+.pdf-card-btns button{flex:1 1 0;min-height:34px;border-radius:6px;cursor:pointer;
+background:transparent;color:var(--ink);border:1px solid rgba(33,40,66,.4);
+font-family:var(--font-sans);font-size:14px;font-weight:700;line-height:1;padding:0}
+.pdf-card-btns button:hover{background:rgba(33,40,66,.08)}
+.pdf-card-btns button[disabled]{opacity:.35;cursor:not-allowed}
+.pdf-dock{background:var(--dock);border-left:1px solid var(--line);
+padding:16px;box-sizing:border-box;overflow-y:auto;min-height:0}
+.pdf-dock h2{margin:0 0 14px;font-size:14px;color:var(--cream);letter-spacing:.3px}
+.pdf-dock h2::before{content:"✦ ";color:var(--cream)}
+.pdf-fields{display:flex;flex-direction:column;gap:13px}
+.pdf-field label{display:block;margin:0 0 6px;font-size:12.5px;font-weight:700;
+color:var(--cream-dim)}
+.pdf-field select{width:100%;min-height:40px;padding:8px 10px;border-radius:6px;
+background:var(--ink-900)!important;color:var(--cream)!important;
+border:1px solid var(--cream-faint)!important;font-family:var(--font-sans);
+font-size:14px;font-weight:600;box-sizing:border-box;cursor:pointer}
+.pdf-count{margin:16px 0 10px;font-size:13px;line-height:1.6;color:var(--cream-dim);
+text-align:center}
+.pdf-convert{width:100%;min-height:48px;font-size:15px}
+.pdf-status{margin:12px 0 0;font-size:13px;line-height:1.65;color:var(--cream);
+text-align:center;min-height:22px}
+@media (max-width:899px){
+/* পাঁচটি ট্যাব ফোনে এক লাইনে ধরতে: আইকন ছাড়া শুধু লেখা,
+   বাংলা ট্যাবগুলো বেশি জায়গা পাবে, pdf/prompt কম */
+.studio-main .studio-tab{font-size:11.5px!important;gap:0!important;
+padding:6px 2px!important;min-width:0;flex:1.3 1 0!important}
+.studio-main .studio-tab.pdf-tab{flex:.62 1 0!important}
+.studio-main .studio-tab.prompt-tab{flex:.95 1 0!important}
+.studio-main .studio-tab svg{display:none!important}
+.pdf-wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+.pdf-main{padding:12px 12px 16px}
+.pdf-upload{padding:15px 14px}
+.pdf-upload h2{font-size:17px}
+.pdf-grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}
+.pdf-thumb{height:112px}
+.pdf-dock{border-left:none;border-top:1px solid var(--line);
+padding:11px 12px calc(11px + var(--safe-b,0px));overflow:visible}
+.pdf-dock h2{display:none}
+.pdf-fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.pdf-field label{font-size:11.5px;margin-bottom:4px;white-space:nowrap;
+overflow:hidden;text-overflow:ellipsis}
+.pdf-field select{min-height:38px;padding:7px 6px;font-size:13px}
+.pdf-count{margin:9px 0 8px;font-size:12.5px}
+.pdf-convert{min-height:46px}
+.pdf-status{margin-top:8px;min-height:0}
+.pdf-status:empty{display:none}
+}
+@media (max-width:380px){
+.studio-main .studio-tab{font-size:10.5px!important;gap:2px!important;padding-inline:1px!important}
+}
+@media (prefers-reduced-motion:reduce){.pdf-btn{transition:none}}
+</style>
+<script>
+(function(){
+"use strict";
+var pdfOpen=false;
+var items=[]; /* {file,url,name,w,h} */
+var pdfBtn=null,pdfSec=null,els={};
+var MAX_ITEMS=50;
+
+function bn(n){return String(n).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[+d];});}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+/*PDF-CORE-START*/
+/* পেজের মাপ (pt): A4 595.28x841.89, Letter 612x792।
+   Auto মাপ = ছবির অনুপাতেই পেজ, লম্বা দিক 841.89pt। */
+function pdfPageDims(imgW,imgH,size,orientation){
+var landscape=imgW>imgH;
+if(size==="auto"){
+var long=841.89,short=long*Math.min(imgW,imgH)/Math.max(imgW,imgH);
+var wantLandscape=orientation==="landscape"||(orientation==="auto"&&landscape);
+return wantLandscape?{w:long,h:short}:{w:short,h:long};
+}
+var base=size==="letter"?{w:612,h:792}:{w:595.28,h:841.89};
+var land=orientation==="landscape"||(orientation==="auto"&&landscape);
+return land?{w:base.h,h:base.w}:{w:base.w,h:base.h};
+}
+/* মার্জিন বাদ দিয়ে পেজের ভেতরে ছবি বসানোর জায়গা (মাঝখানে, অনুপাত ঠিক রেখে) */
+function pdfFitRect(imgW,imgH,pageW,pageH,margin){
+var availW=Math.max(10,pageW-margin*2),availH=Math.max(10,pageH-margin*2);
+var scale=Math.min(availW/imgW,availH/imgH);
+var w=imgW*scale,h=imgH*scale;
+return {x:(pageW-w)/2,y:(pageH-h)/2,w:w,h:h};
+}
+function pdfNum(n){return String(Math.round(n*100)/100);}
+/* pages: [{jpeg:Uint8Array,width,height,pageW,pageH,x,y,w,h}] -> PDF Blob */
+function buildPdfBlob(pages){
+var enc=new TextEncoder(),parts=[],offsets=[],pos=0;
+function pushStr(s){var b=enc.encode(s);parts.push(b);pos+=b.length;}
+function pushBytes(b){parts.push(b);pos+=b.length;}
+function objStart(n){offsets[n]=pos;pushStr(n+" 0 obj\n");}
+function objEnd(){pushStr("\nendobj\n");}
+pushStr("%PDF-1.4\n");
+objStart(1);pushStr("<< /Type /Catalog /Pages 2 0 R >>");objEnd();
+var kids=pages.map(function(_,i){return (3+i*3)+" 0 R";}).join(" ");
+objStart(2);pushStr("<< /Type /Pages /Kids ["+kids+"] /Count "+pages.length+" >>");objEnd();
+pages.forEach(function(p,i){
+var pageObj=3+i*3,contentObj=pageObj+1,imageObj=pageObj+2;
+var content="1 1 1 rg 0 0 "+pdfNum(p.pageW)+" "+pdfNum(p.pageH)+" re f\n"
++"q "+pdfNum(p.w)+" 0 0 "+pdfNum(p.h)+" "+pdfNum(p.x)+" "+pdfNum(p.y)+" cm /Im"+i+" Do Q\n";
+objStart(pageObj);
+pushStr("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+pdfNum(p.pageW)+" "+pdfNum(p.pageH)+"]"
++" /Resources << /XObject << /Im"+i+" "+imageObj+" 0 R >> >> /Contents "+contentObj+" 0 R >>");
+objEnd();
+objStart(contentObj);
+pushStr("<< /Length "+enc.encode(content).length+" >>\nstream\n"+content+"endstream");
+objEnd();
+objStart(imageObj);
+pushStr("<< /Type /XObject /Subtype /Image /Width "+p.width+" /Height "+p.height
++" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+p.jpeg.length+" >>\nstream\n");
+pushBytes(p.jpeg);
+pushStr("\nendstream");
+objEnd();
+});
+var total=2+pages.length*3,xrefPos=pos;
+pushStr("xref\n0 "+(total+1)+"\n0000000000 65535 f \n");
+for(var n=1;n<=total;n++){
+pushStr(("0000000000"+offsets[n]).slice(-10)+" 00000 n \n");
+}
+pushStr("trailer\n<< /Size "+(total+1)+" /Root 1 0 R >>\nstartxref\n"+xrefPos+"\n%%EOF\n");
+return new Blob(parts,{type:"application/pdf"});
+}
+/*PDF-CORE-END*/
+
+var ICON_FILE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h2"/></svg>';
+var ICON_GALLERY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
+var ICON_CAMERA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+var ICON_PASTE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>';
+var ICON_DOWNLOAD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>';
+
+function setStatus(msg){if(els.status)els.status.textContent=msg||"";}
+
+function buildPdf(){
+pdfBtn=document.createElement("button");
+pdfBtn.type="button";
+pdfBtn.id="pdfTab";
+pdfBtn.className="studio-tab pdf-tab";
+pdfBtn.setAttribute("aria-pressed","false");
+pdfBtn.innerHTML=ICON_FILE+"<span>pdf</span>";
+pdfBtn.addEventListener("click",function(){setPdf(true);});
+
+pdfSec=document.createElement("section");
+pdfSec.id="pdfSection";
+pdfSec.setAttribute("aria-label","pdf");
+pdfSec.hidden=true;
+pdfSec.innerHTML=
+'<div class="pdf-wrap">'
++'<div class="pdf-main">'
++'<div class="pdf-upload">'
++'<div class="pdf-upload-icon">'+ICON_FILE+'</div>'
++'<h2>JPG ছবি থেকে PDF বানান</h2>'
++'<p>এক বা একাধিক ছবি যোগ করুন — প্রতি ছবি PDF-এর এক পেজ হবে।<br>'
++'ছবি এই ব্রাউজারেই PDF হয়, কোথাও আপলোড হয় না।</p>'
++'<div class="pdf-upload-btns">'
++'<button type="button" class="pdf-btn pdf-btn-cream" data-act="gallery">'+ICON_GALLERY+'<span>গ্যালারি থেকে নিন</span></button>'
++'<button type="button" class="pdf-btn pdf-btn-ghost" data-act="camera">'+ICON_CAMERA+'<span>ছবি তুলুন</span></button>'
++'<button type="button" class="pdf-btn pdf-btn-ghost" data-act="paste">'+ICON_PASTE+'<span>কপি করা ছবি পেস্ট করুন</span></button>'
++'</div>'
++'<input type="file" class="pdf-gallery-input" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden aria-label="গ্যালারি থেকে ছবি বেছে নিন">'
++'<input type="file" class="pdf-camera-input" accept="image/*" capture="environment" hidden aria-label="ক্যামেরা দিয়ে ছবি তুলুন">'
++'</div>'
++'<div class="pdf-list-head" hidden><p class="pdf-list-title"></p>'
++'<button type="button" class="pdf-btn pdf-btn-ghost pdf-clear">সব মুছুন</button></div>'
++'<div class="pdf-grid"></div>'
++'<p class="pdf-empty">এখনো কোনো ছবি যোগ করা হয়নি।<br>ওপর থেকে ছবি বেছে নিন, ছবি তুলুন, অথবা কপি করা ছবি পেস্ট করুন।</p>'
++'</div>'
++'<aside class="pdf-dock">'
++'<h2>PDF অপশন</h2>'
++'<div class="pdf-fields">'
++'<div class="pdf-field"><label for="pdfPageSize">পেজের মাপ</label>'
++'<select id="pdfPageSize"><option value="a4" selected>A4</option>'
++'<option value="letter">Letter (US)</option><option value="auto">Auto</option></select></div>'
++'<div class="pdf-field"><label for="pdfOrientation">পেজের দিক</label>'
++'<select id="pdfOrientation"><option value="auto" selected>Auto</option>'
++'<option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div>'
++'<div class="pdf-field"><label for="pdfMargin">মার্জিন</label>'
++'<select id="pdfMargin"><option value="36" selected>ছোট মার্জিন</option>'
++'<option value="0">মার্জিন নেই</option><option value="72">বড় মার্জিন</option></select></div>'
++'</div>'
++'<p class="pdf-count"></p>'
++'<button type="button" class="pdf-btn pdf-btn-cream pdf-convert" disabled>'
++ICON_DOWNLOAD+'<span>PDF বানান ও ডাউনলোড করুন</span></button>'
++'<p class="pdf-status" aria-live="polite"></p>'
++'</aside>'
++'</div>';
+
+els={
+upload:pdfSec.querySelector(".pdf-upload"),
+galleryInput:pdfSec.querySelector(".pdf-gallery-input"),
+cameraInput:pdfSec.querySelector(".pdf-camera-input"),
+listHead:pdfSec.querySelector(".pdf-list-head"),
+listTitle:pdfSec.querySelector(".pdf-list-title"),
+grid:pdfSec.querySelector(".pdf-grid"),
+empty:pdfSec.querySelector(".pdf-empty"),
+size:pdfSec.querySelector("#pdfPageSize"),
+orientation:pdfSec.querySelector("#pdfOrientation"),
+margin:pdfSec.querySelector("#pdfMargin"),
+count:pdfSec.querySelector(".pdf-count"),
+convert:pdfSec.querySelector(".pdf-convert"),
+status:pdfSec.querySelector(".pdf-status")
+};
+
+pdfSec.querySelector('[data-act="gallery"]').addEventListener("click",function(){els.galleryInput.click();});
+pdfSec.querySelector('[data-act="camera"]').addEventListener("click",function(){els.cameraInput.click();});
+pdfSec.querySelector('[data-act="paste"]').addEventListener("click",pasteFromClipboard);
+els.galleryInput.addEventListener("change",function(){
+addFiles(Array.prototype.slice.call(els.galleryInput.files||[]));
+els.galleryInput.value="";
+});
+els.cameraInput.addEventListener("change",function(){
+addFiles(Array.prototype.slice.call(els.cameraInput.files||[]));
+els.cameraInput.value="";
+});
+pdfSec.querySelector(".pdf-clear").addEventListener("click",function(){
+items.forEach(function(it){URL.revokeObjectURL(it.url);});
+items=[];renderList();setStatus("সব ছবি মুছে ফেলা হয়েছে।");
+});
+els.convert.addEventListener("click",convertToPdf);
+["dragenter","dragover"].forEach(function(ev){
+pdfSec.addEventListener(ev,function(e){e.preventDefault();els.upload.classList.add("pdf-drag");});
+});
+["dragleave","drop"].forEach(function(ev){
+pdfSec.addEventListener(ev,function(e){e.preventDefault();els.upload.classList.remove("pdf-drag");});
+});
+pdfSec.addEventListener("drop",function(e){
+var files=e.dataTransfer?Array.prototype.slice.call(e.dataTransfer.files||[]):[];
+if(files.length)addFiles(files);
+});
+renderList();
+}
+
+function isImageFile(f){
+if(!f)return false;
+if(f.type&&f.type.indexOf("image/")===0)return true;
+return /\.(jpe?g|png|webp)$/i.test(f.name||"");
+}
+function loadImageEl(url){
+return new Promise(function(resolve,reject){
+var img=new Image();
+img.onload=function(){resolve(img);};
+img.onerror=function(){reject(new Error("load"));};
+img.src=url;
+});
+}
+function addFiles(files){
+var imgs=files.filter(isImageFile);
+if(!imgs.length){setStatus("কোনো ছবি পাওয়া যায়নি। JPG বা PNG ছবি বেছে নিন।");return;}
+if(items.length+imgs.length>MAX_ITEMS){
+imgs=imgs.slice(0,Math.max(0,MAX_ITEMS-items.length));
+setStatus("একবারে সর্বোচ্চ "+bn(MAX_ITEMS)+"টি ছবি দেওয়া যাবে।");
+if(!imgs.length)return;
+}
+setStatus("ছবি যোগ হচ্ছে…");
+var chain=Promise.resolve(),added=0,failed=0;
+imgs.forEach(function(file){
+chain=chain.then(function(){
+var url=URL.createObjectURL(file);
+return loadImageEl(url).then(function(img){
+items.push({file:file,url:url,
+name:file.name||("ছবি "+bn(items.length+1)),
+w:img.naturalWidth||img.width,h:img.naturalHeight||img.height});
+added++;
+},function(){URL.revokeObjectURL(url);failed++;});
+});
+});
+chain.then(function(){
+renderList();
+if(added&&!failed)setStatus(bn(added)+"টি ছবি যোগ হয়েছে। এখন PDF বানাতে পারবেন।");
+else if(added&&failed)setStatus(bn(added)+"টি ছবি যোগ হয়েছে, "+bn(failed)+"টি ছবি পড়া যায়নি।");
+else setStatus("ছবি পড়া যায়নি। অন্য JPG বা PNG ছবি দিয়ে চেষ্টা করুন।");
+});
+}
+function pasteFromClipboard(){
+if(!navigator.clipboard||!navigator.clipboard.read){
+setStatus("এখানে পেস্ট করা যাচ্ছে না। গ্যালারি থেকে ছবি বেছে নিন।");return;
+}
+navigator.clipboard.read().then(function(clipItems){
+var files=[],chain=Promise.resolve();
+clipItems.forEach(function(ci){
+var type=(ci.types||[]).filter(function(t){return t.indexOf("image/")===0;})[0];
+if(type)chain=chain.then(function(){return ci.getType(type);}).then(function(blob){
+files.push(new File([blob],"paste-"+(files.length+1)+".png",{type:blob.type||type}));
+});
+});
+return chain.then(function(){return files;});
+}).then(function(files){
+if(files.length)addFiles(files);
+else setStatus("কপি করা কোনো ছবি পাওয়া যায়নি। আগে ছবিটা কপি করুন।");
+},function(){
+setStatus("এখানে পেস্ট করা যাচ্ছে না। গ্যালারি থেকে ছবি বেছে নিন।");
+});
+}
+document.addEventListener("paste",function(e){
+if(!pdfOpen||!e.clipboardData)return;
+var files=Array.prototype.slice.call(e.clipboardData.files||[]).filter(isImageFile);
+if(files.length){e.preventDefault();addFiles(files);}
+});
+
+function renderList(){
+if(!pdfSec)return;
+els.listHead.hidden=items.length===0;
+els.empty.hidden=items.length!==0;
+els.listTitle.textContent=items.length?("যোগ করা ছবি — "+bn(items.length)+"টি"):"";
+els.count.textContent=items.length
+?(bn(items.length)+"টি ছবি • "+bn(items.length)+" পেজের PDF হবে")
+:"আগে ছবি যোগ করুন";
+els.convert.disabled=items.length===0;
+els.grid.innerHTML="";
+items.forEach(function(it,i){
+var card=document.createElement("div");
+card.className="pdf-card";
+card.draggable=true;
+card.innerHTML=
+'<div class="pdf-thumb"><img alt=""><span class="pdf-page-no">পেজ '+bn(i+1)+'</span></div>'
++'<div class="pdf-card-info"><p class="pdf-card-name"></p>'
++'<p class="pdf-card-meta">'+bn(it.w)+" × "+bn(it.h)+'</p></div>'
++'<div class="pdf-card-btns">'
++'<button type="button" data-move="-1" aria-label="আগের পেজে নিন"'+(i===0?" disabled":"")+'>↑</button>'
++'<button type="button" data-move="1" aria-label="পরের পেজে নিন"'+(i===items.length-1?" disabled":"")+'>↓</button>'
++'<button type="button" data-remove="1" aria-label="এই ছবি মুছুন">✕</button>'
++'</div>';
+var img=card.querySelector("img");
+img.src=it.url;img.alt=it.name;
+card.querySelector(".pdf-card-name").textContent=it.name;
+card.querySelector(".pdf-card-name").title=it.name;
+card.addEventListener("click",function(e){
+var btn=e.target.closest?e.target.closest("button"):null;
+if(!btn)return;
+if(btn.hasAttribute("data-remove")){
+URL.revokeObjectURL(it.url);
+items.splice(i,1);renderList();
+setStatus("ছবি মুছে ফেলা হয়েছে। এখন "+bn(items.length)+"টি ছবি আছে।");
+}else if(btn.hasAttribute("data-move")){
+var j=i+parseInt(btn.getAttribute("data-move"),10);
+if(j<0||j>=items.length)return;
+var tmp=items[i];items[i]=items[j];items[j]=tmp;
+renderList();
+setStatus("পেজের ক্রম বদলানো হয়েছে।");
+}
+});
+card.addEventListener("dragstart",function(e){
+card.classList.add("pdf-dragging");
+if(e.dataTransfer){e.dataTransfer.effectAllowed="move";
+try{e.dataTransfer.setData("text/plain",String(i));}catch(err){}}
+});
+card.addEventListener("dragend",function(){card.classList.remove("pdf-dragging");});
+card.addEventListener("dragover",function(e){e.preventDefault();});
+card.addEventListener("drop",function(e){
+e.preventDefault();e.stopPropagation();
+var from=parseInt(e.dataTransfer?e.dataTransfer.getData("text/plain"):"",10);
+if(isNaN(from)||from===i||from<0||from>=items.length)return;
+var moved=items.splice(from,1)[0];
+items.splice(i,0,moved);
+renderList();
+setStatus("পেজের ক্রম বদলানো হয়েছে।");
+});
+els.grid.appendChild(card);
+});
+}
+
+function decodeForCanvas(item){
+if(window.createImageBitmap){
+return createImageBitmap(item.file,{imageOrientation:"from-image"})
+.catch(function(){return createImageBitmap(item.file);})
+.catch(function(){return loadImageEl(item.url);});
+}
+return loadImageEl(item.url);
+}
+function canvasJpeg(canvas){
+return new Promise(function(resolve,reject){
+if(canvas.toBlob){
+canvas.toBlob(function(blob){
+if(blob)resolve(blob);else reject(new Error("jpeg"));
+},"image/jpeg",0.92);
+}else{
+try{
+var data=canvas.toDataURL("image/jpeg",0.92).split(",")[1];
+var bin=atob(data),bytes=new Uint8Array(bin.length);
+for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+resolve(new Blob([bytes],{type:"image/jpeg"}));
+}catch(e){reject(e);}
+}
+});
+}
+function convertToPdf(){
+if(!items.length||els.convert.disabled)return;
+var size=els.size.value,orientation=els.orientation.value;
+var margin=parseFloat(els.margin.value)||0;
+els.convert.disabled=true;
+var pages=[],chain=Promise.resolve();
+items.forEach(function(item,i){
+chain=chain.then(function(){
+setStatus("PDF তৈরি হচ্ছে… পেজ "+bn(i+1)+"/"+bn(items.length));
+return new Promise(function(r){setTimeout(r,0);});
+}).then(function(){
+return decodeForCanvas(item);
+}).then(function(src){
+var sw=src.width||src.naturalWidth,sh=src.height||src.naturalHeight;
+var scale=Math.min(1,3000/Math.max(sw,sh));
+var cw=Math.max(1,Math.round(sw*scale)),ch=Math.max(1,Math.round(sh*scale));
+var canvas=document.createElement("canvas");
+canvas.width=cw;canvas.height=ch;
+var ctx=canvas.getContext("2d");
+ctx.fillStyle="#ffffff";ctx.fillRect(0,0,cw,ch);
+ctx.drawImage(src,0,0,cw,ch);
+if(src.close)src.close();
+var dims=pdfPageDims(sw,sh,size,orientation);
+var rect=pdfFitRect(sw,sh,dims.w,dims.h,margin);
+return canvasJpeg(canvas).then(function(blob){
+return blob.arrayBuffer();
+}).then(function(buf){
+pages.push({jpeg:new Uint8Array(buf),width:cw,height:ch,
+pageW:dims.w,pageH:dims.h,x:rect.x,y:rect.y,w:rect.w,h:rect.h});
+});
+});
+});
+chain.then(function(){
+var blob=buildPdfBlob(pages);
+var url=URL.createObjectURL(blob);
+var a=document.createElement("a");
+a.href=url;a.download="jpg-to-pdf.pdf";
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(function(){URL.revokeObjectURL(url);},4000);
+var mb=(blob.size/1048576);
+setStatus("হয়ে গেছে ✓ "+bn(pages.length)+" পেজের PDF ডাউনলোড হয়েছে ("+
+bn(mb>=0.1?mb.toFixed(1):mb.toFixed(2))+" MB)।");
+}).catch(function(){
+setStatus("PDF বানানো যায়নি। ছবিগুলো আবার যোগ করে চেষ্টা করুন।");
+}).then(function(){
+els.convert.disabled=items.length===0;
+});
+}
+
+function setPressed(btn,val){
+if(btn&&btn.getAttribute("aria-pressed")!==val)btn.setAttribute("aria-pressed",val);
+}
+function applyPdf(){
+document.body.classList.toggle("pdf-open",pdfOpen);
+if(pdfSec&&pdfSec.hidden===pdfOpen)pdfSec.hidden=!pdfOpen;
+setPressed(pdfBtn,pdfOpen?"true":"false");
+if(pdfOpen){
+var tabs=document.querySelectorAll(".studio-tab:not(.pdf-tab)");
+for(var i=0;i<tabs.length;i++)setPressed(tabs[i],"false");
+}
+}
+function setPdf(open,clickedTab){
+pdfOpen=open;
+applyPdf();
+if(!open&&clickedTab){
+var tabs=document.querySelectorAll(".studio-tab:not(.pdf-tab)");
+for(var i=0;i<tabs.length;i++)setPressed(tabs[i],tabs[i]===clickedTab?"true":"false");
+setPressed(pdfBtn,"false");
+}
+}
+/* pdf খোলা অবস্থায় অন্য ট্যাবে (prompt-সহ) ক্লিক: pdf বন্ধ, বাকিটা আগের মতোই */
+document.addEventListener("click",function(e){
+if(!pdfOpen)return;
+var t=e.target.closest?e.target.closest(".studio-tab:not(.pdf-tab)"):null;
+if(t)setPdf(false,t);
+},true);
+
+function ensurePdf(){
+var main=document.querySelector(".studio-main");
+var navDiv=document.querySelector(".studio-nav > div");
+if(!main||!navDiv)return;
+if(!pdfBtn)buildPdf();
+if(!document.getElementById("pdfTab")){
+var promptBtn=document.getElementById("promptTab");
+if(promptBtn&&promptBtn.parentNode===navDiv){
+navDiv.insertBefore(pdfBtn,promptBtn);
+}else{
+var tabs=navDiv.querySelectorAll(".studio-tab:not(.pdf-tab):not(.prompt-tab)");
+var last=tabs[tabs.length-1];
+if(last&&last.parentNode===navDiv)navDiv.insertBefore(pdfBtn,last.nextSibling);
+else navDiv.appendChild(pdfBtn);
+}
+}else{
+/* ক্রম ঠিক রাখা: pdf সবসময় prompt-এর আগে */
+var pBtn=document.getElementById("promptTab");
+if(pBtn&&pdfBtn.parentNode===navDiv&&pBtn.parentNode===navDiv&&
+(pdfBtn.compareDocumentPosition(pBtn)&Node.DOCUMENT_POSITION_PRECEDING)){
+navDiv.insertBefore(pdfBtn,pBtn);
+}
+}
+if(!document.getElementById("pdfSection"))main.appendChild(pdfSec);
+applyPdf();
+}
+ensurePdf();
+var mo=new MutationObserver(function(){ensurePdf();});
+mo.observe(document.documentElement,{childList:true,subtree:true,
+attributes:true,attributeFilter:["aria-pressed","hidden"]});
+})();
+</script>
 </body>
 </html>
