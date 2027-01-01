@@ -476,8 +476,86 @@ border-radius:12px;padding:2px 14px 3px}
 body{overflow-x:hidden}
 .nid-side .upload-box{background:transparent!important;border:none!important;box-shadow:none!important}
 </style>
+<style id="tool-home-cards">
+/* ===== বসের নির্দেশ 2027-01-01: সাইট খুললেই সব টুল আলাদা কার্ড হিসেবে,
+   কার্ডে ক্লিক করলেই মূল কাজ খুলবে। রঙ আগের মতোই
+   Midnight Indigo #212842 + Vanilla Cream #F0E7D5। ===== */
+/* হোম খোলা থাকলে টুলের সেকশন ও ওপরের ট্যাব লুকানো, পেজ স্বাভাবিক স্ক্রল */
+body.tool-home-open:has(.studio-main>section:not([hidden])){overflow-y:auto!important}
+body.tool-home-open:has(.studio-main>section:not([hidden])) .studio-main{
+height:auto!important;min-height:calc(100dvh - var(--status-h,27px));
+display:block!important;overflow:visible!important;
+padding-bottom:calc(var(--status-h,27px) + 18px)!important}
+body.tool-home-open .studio-main>section:not(#toolHome){display:none!important}
+body.tool-home-open .studio-main .studio-nav{display:none!important}
+#toolHome[hidden]{display:none!important}
+body.tool-home-open .tool-home-back{display:none!important}
+/* স্ট্যাটাস বারে হোমে টুলের নামের বদলে "সব টুল" */
+body.tool-home-open .ps-statusbar .ps-sb-left{font-size:0}
+body.tool-home-open .ps-statusbar .ps-sb-left::after{content:"Tayef Telecom";font-size:11.5px}
+
+/* টুল থেকে হোমে ফেরার বাটন (ওপরের নামের লাইনে, সবসময় দেখা যায়) */
+.tool-home-back{flex:none;display:inline-flex;align-items:center;gap:6px;
+min-height:29px;padding:4px 13px;border-radius:999px;cursor:pointer;
+background:transparent;color:#F0E7D5;border:1px solid rgba(240,231,213,.45);
+font-family:'Hind Siliguri',sans-serif;font-size:13px;font-weight:700;line-height:1.3}
+.tool-home-back svg{width:15px;height:15px;flex:none}
+.tool-home-back:hover{background:#F0E7D5;color:#212842}
+.tool-home-back:active{transform:scale(.97)}
+
+/* ---------- কার্ডের গ্রিড ---------- */
+#toolHome{font-family:'Hind Siliguri',sans-serif;color:#F0E7D5}
+.tool-home-wrap{max-width:1180px;margin:0 auto;padding:30px 18px 8px;box-sizing:border-box}
+.tool-home-head{text-align:center;margin-bottom:22px}
+.tool-home-head h1{margin:0;font-size:27px;font-weight:700;line-height:1.35;color:#F0E7D5}
+.tool-home-head h1::before{content:"✦ ";color:rgba(240,231,213,.75)}
+.tool-home-head p{margin:5px 0 0;font-size:14.5px;line-height:1.6;color:rgba(240,231,213,.68)}
+.tool-home-head h1:focus{outline:none}
+.tool-home-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.tool-card{position:relative;display:flex;flex-direction:column;align-items:center;
+text-align:center;min-height:196px;padding:24px 14px 18px;box-sizing:border-box;
+background:#F0E7D5;color:#212842;border:1px solid rgba(240,231,213,.55);
+border-radius:20px;cursor:pointer;font-family:'Hind Siliguri',sans-serif;
+box-shadow:0 22px 38px -18px rgba(0,0,0,.65);
+transition:transform .16s ease,box-shadow .16s ease}
+.tool-card:hover{transform:translateY(-3px);box-shadow:0 30px 44px -18px rgba(0,0,0,.72)}
+.tool-card:active{transform:scale(.98)}
+.tool-card:focus-visible{outline:3px solid #F0E7D5;outline-offset:3px}
+.tool-card-star{position:absolute;top:12px;right:12px;width:18px;height:18px;
+color:rgba(33,40,66,.35)}
+.tool-card-icon{flex:none;width:66px;height:66px;border-radius:19px;
+display:flex;align-items:center;justify-content:center;color:#F0E7D5;
+background:linear-gradient(145deg,#4a567e,#212842);
+box-shadow:0 14px 24px -10px rgba(20,26,46,.65),inset 0 1px 0 rgba(240,231,213,.35)}
+.tool-card-icon svg{width:33px;height:33px}
+/* সব হোম কার্ডের আইকন টাইল একই Midnight Indigo গ্র্যাডিয়েন্ট */
+.tool-card-name{margin-top:15px;font-size:17.5px;font-weight:700;line-height:1.4;color:#212842}
+.tool-card-desc{margin-top:4px;font-size:12.5px;line-height:1.55;color:rgba(33,40,66,.66)}
+.tool-card-free{margin-top:auto;padding-top:12px}
+.tool-card-free span{display:inline-block;padding:3px 13px;border-radius:999px;
+background:rgba(33,40,66,.09);color:#212842;
+font-size:11px;font-weight:700;letter-spacing:1.2px;line-height:1.5}
+@media (max-width:1023px){
+.tool-home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:639px){
+.tool-home-wrap{padding:16px 14px 6px}
+.tool-home-head{margin-bottom:14px}
+.tool-home-head h1{font-size:22px}
+.tool-home-head p{font-size:13px}
+.tool-home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tool-card{min-height:142px;padding:14px 10px 11px;border-radius:18px}
+.tool-card:last-child{grid-column:span 2}
+.tool-card-icon{width:48px;height:48px;border-radius:15px}
+.tool-card-icon svg{width:25px;height:25px}
+.tool-card-name{font-size:15.5px;margin-top:8px}
+.tool-card-desc{font-size:11.5px;line-height:1.45;margin-top:2px}
+.tool-card-free{padding-top:8px}}
+@media (prefers-reduced-motion:reduce){
+.tool-card,.tool-home-back{transition:none}
+.tool-card:hover{transform:none}}
+</style>
 </head>
-<body>
+<body class="tool-home-open">
 <div id="shopHead"><div class="shop-topline"><span class="shop-topline-name">তায়েফ টেলিকম এন্ড স্টুডিও</span></div></div>
 <div data-generated-space-root=""></div>
 <noscript><p style="padding:24px;text-align:center;font-family:sans-serif">ফটো স্টুডিও চালাতে ব্রাউজারে JavaScript চালু করুন।</p></noscript>
@@ -2461,6 +2539,1694 @@ ensurePdf();
 var mo=new MutationObserver(function(){ensurePdf();});
 mo.observe(document.documentElement,{childList:true,subtree:true,
 attributes:true,attributeFilter:["aria-pressed","hidden"]});
+})();
+</script>
+<style id="searchable-pdf-tool">
+/* ===== বসের নির্দেশ 2027-01-01: টুল "Searchable PDF Maker" — একমাত্র
+   কাজ ভোটার লিস্টে ব্যক্তি খোঁজা। ভোটার লিস্টের PDF (বা ছবি) আপলোড
+   করে ওপরে নাম ও পিতার নাম লিখে খুঁজলে: ওই নামে মোট কতজন আছে,
+   প্রত্যেকের তালিকা (কোন পেজে), পেজের ছবিতে নাম+পিতার নামে দাগ,
+   আর ওই ব্যক্তির জায়গাটা বড় করে (zoom crop) দেখায়।
+   PDF-এর ভেতরে লেখা থাকলে সেটা দিয়েই খোঁজে, না থাকলে ছবি থেকে
+   বাংলা+English লেখা পড়ে (OCR) খোঁজে। পুরো কাজ ব্রাউজারেই,
+   ফাইল কোথাও আপলোড হয় না; প্রথমবার লেখা পড়ার ব্যবস্থা নামাতে
+   ইন্টারনেট লাগে। ডিজাইন আগের মতোই Midnight Indigo #212842 +
+   Vanilla Cream #F0E7D5, pdf টুলের ক্লাসগুলোই আবার ব্যবহার। ===== */
+body.searchable-open{overflow:hidden!important}
+body.searchable-open .studio-main{height:100dvh;box-sizing:border-box;overflow:hidden;
+display:flex;flex-direction:column;padding-bottom:calc(var(--status-h) + 6px)!important}
+body.searchable-open .studio-main>section:not(#searchableSection){display:none!important}
+body.tool-home-open .studio-main>#toolHome{display:block!important}
+#searchableSection[hidden]{display:none!important}
+#searchableSection:not([hidden]){flex:1 1 auto;min-height:0;display:flex;width:100%;
+box-sizing:border-box;font-family:var(--font-sans);color:var(--cream)}
+#searchableSection .pdf-wrap{grid-template-columns:minmax(0,1fr)}
+#searchableSection .pdf-main{padding-bottom:calc(26px +
+max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#searchableSection .pdf-upload{max-width:980px}
+#searchableSection .pdf-upload-btns{max-width:620px;margin-left:auto;margin-right:auto}
+.sp-upload-icon{background:linear-gradient(145deg,#35406b,#212842)!important;
+color:var(--cream)!important;border:1px solid var(--cream-faint)}
+.sp-progress{max-width:980px;margin:14px auto 0;height:8px;border-radius:999px;
+background:rgba(240,231,213,.16);overflow:hidden}
+.sp-progress[hidden]{display:none!important}
+.sp-progress-bar{height:100%;width:0;border-radius:999px;background:#4cc3ff;
+transition:width .25s ease}
+/* ওপরে নাম + পিতার নাম + খুঁজুন */
+.sp-searchpanel{max-width:980px;margin:14px auto 0;background:var(--ink-900);
+border:1px solid var(--line);border-radius:8px;padding:16px;box-sizing:border-box}
+.sp-search-title{margin:0 0 12px;font-size:15.5px;font-weight:700;color:var(--cream)}
+.sp-fields{display:grid;grid-template-columns:1fr 1fr 150px;gap:10px;align-items:end}
+.sp-field label{display:block;margin:0 0 6px;font-size:13.5px;font-weight:700;
+color:var(--cream)}
+.sp-input{width:100%;min-height:48px;box-sizing:border-box;
+background:rgba(240,231,213,.06);color:var(--cream);
+border:1px solid var(--cream-faint);border-radius:6px;padding:10px 12px;
+font-family:var(--font-sans);font-size:16px}
+.sp-input::placeholder{color:var(--cream-dim)}
+.sp-input:focus{outline:2px solid var(--cream);outline-offset:1px}
+.sp-search-btn{min-height:48px;font-size:16px;width:100%}
+.sp-search-btn svg{width:18px;height:18px}
+.sp-status{margin:12px 0 0;font-size:13.5px;line-height:1.65;color:var(--cream)}
+.sp-status:empty{display:none}
+.sp-langrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;
+font-size:12.5px;color:var(--cream-dim)}
+.sp-langrow select{min-height:36px;padding:6px 8px;border-radius:6px;
+background:var(--ink-900)!important;color:var(--cream)!important;
+border:1px solid var(--cream-faint)!important;font-family:var(--font-sans);
+font-size:13px;font-weight:600;cursor:pointer}
+/* ফলাফল: মোট কতজন + তালিকা + বড় করে দেখা + পুরো পেজে দাগ */
+.sp-results{max-width:980px;margin:16px auto 0}
+.sp-results[hidden]{display:none!important}
+.sp-count-big{margin:0;padding:13px 15px;background:var(--cream);color:var(--ink);
+border-radius:8px;font-size:16.5px;font-weight:700;line-height:1.55}
+.sp-count-big.sp-notfound{background:transparent;color:var(--cream);
+border:1px solid var(--cream-faint);font-size:15px}
+.sp-match-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.sp-match{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;
+box-sizing:border-box;padding:11px 13px;border-radius:8px;cursor:pointer;
+background:var(--ink-900);color:var(--cream);border:1px solid var(--line);
+font-family:var(--font-sans)}
+.sp-match:hover{background:var(--ink-600)}
+.sp-match.active{border-color:#fb8c00;box-shadow:0 0 0 1.5px #fb8c00 inset}
+.sp-match-no{flex:none;width:30px;height:30px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+background:rgba(240,231,213,.12);color:var(--cream);
+font-size:14px;font-weight:700}
+.sp-match.active .sp-match-no{background:#fb8c00;color:#fff}
+.sp-match-body{flex:1 1 auto;min-width:0}
+.sp-match-name{display:block;font-size:15.5px;font-weight:700;line-height:1.5;
+overflow-wrap:break-word}
+.sp-match-father{display:block;margin-top:1px;font-size:13.5px;line-height:1.55;
+color:var(--cream-dim);overflow-wrap:break-word}
+.sp-match-snippet{display:block;margin-top:3px;font-size:12.5px;line-height:1.6;
+color:var(--cream-dim);overflow-wrap:break-word}
+.sp-page-badge{flex:none;padding:4px 11px;border-radius:999px;
+background:rgba(240,231,213,.12);color:var(--cream);
+font-size:12.5px;font-weight:700;white-space:nowrap}
+.sp-nav{display:flex;align-items:center;gap:8px;margin-top:14px}
+.sp-nav .pdf-btn{min-height:44px;padding:8px 16px}
+.sp-nav-pos{flex:1 1 auto;text-align:center;font-size:13.5px;font-weight:700;
+color:var(--cream)}
+.sp-crop{margin-top:12px}
+.sp-crop[hidden]{display:none!important}
+.sp-crop-head,.sp-preview-head{margin:0 0 8px;font-size:13.5px;font-weight:700;
+color:var(--cream-dim)}
+.sp-crop img{width:100%;height:auto;display:block;background:#fff;
+border-radius:6px;border:2px solid #fb8c00;box-sizing:border-box}
+.sp-preview{margin-top:16px}
+.sp-preview[hidden]{display:none!important}
+.sp-preview-wrap{position:relative;line-height:0;background:#fff;
+border-radius:6px;overflow:hidden}
+.sp-preview-wrap img{width:100%;height:auto;display:block}
+.sp-preview-boxes,.sp-thumb-boxes{position:absolute;inset:0;pointer-events:none}
+.sp-box{position:absolute;border:2px solid rgba(255,140,0,.95);
+background:rgba(255,213,79,.38);border-radius:2px;box-sizing:border-box;
+pointer-events:none}
+.sp-box.active{border-color:#e65100;background:rgba(255,110,0,.45);
+box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.sp-thumbwrap{position:relative;line-height:0;max-width:100%}
+#searchableSection .pdf-thumb img{max-width:100%;max-height:132px}
+.sp-thumbwrap .sp-box{border-width:1.5px}
+#searchableSection .pdf-card.sp-card-active{outline:3px solid #fb8c00;
+outline-offset:-3px}
+.studio-main .studio-tab.searchable-tab{flex:none!important}
+/* হোম কার্ড: এখন ছয়টি টুল */
+.tool-home-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.tool-card:nth-child(5) .tool-card-name{font-size:16px}
+@media (max-width:1023px){
+.tool-home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:899px){
+/* ছয়টি ট্যাব ফোনে এক লাইনে: লম্বা নাম দুই লাইনে ভাঙবে, কাটবে না */
+.studio-main .studio-tab{flex:1.2 1 0!important;font-size:10.5px!important;
+min-height:40px!important;padding:4px 1px!important;white-space:normal!important}
+.studio-main .studio-tab span{min-width:0;white-space:normal!important;
+line-height:1.15;text-align:center;overflow-wrap:break-word}
+.studio-main .studio-tab.pdf-tab{flex:.55 1 0!important}
+.studio-main .studio-tab.prompt-tab{flex:.95 1 0!important}
+.studio-main .studio-tab.searchable-tab{flex:1.6 1 0!important;font-size:10px!important;
+line-height:1.15!important;text-align:center}
+.sp-searchpanel{padding:13px 12px}
+#searchableSection .pdf-thumb img{max-height:112px}}
+@media (max-width:639px){
+.tool-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tool-card:last-child{grid-column:auto}
+.tool-card:nth-child(5) .tool-card-name{font-size:14.5px}
+.sp-fields{grid-template-columns:1fr 1fr}
+.sp-search-btn{grid-column:1/-1}
+.sp-count-big{font-size:15.5px}
+.sp-nav .pdf-btn{flex:1 1 0;padding:8px 8px}
+.sp-nav-pos{flex:0 1 auto;font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.sp-progress-bar{transition:none}}
+</style>
+<script>
+(function(){
+"use strict";
+var spOpen=false;
+var items=[]; /* {blob,url,name,w,h,sourceText,ocr:{lang,text,words,imgW,imgH}|null} */
+var spBtn=null,spSec=null,els={};
+var MAX_ITEMS=100;
+var busy=false,currentPage=0,totalPages=0;
+var matches=[],activeMatch=0,searched=false,cropToken=0,cropUrl="";
+var worker=null,workerLang="";
+var scriptCache={};
+
+var TESSERACT_SRC="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+var PDFJS_SRC="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+var PDFJS_WORKER="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+function bn(n){return String(n).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[+d];});}
+
+/*SP-SEARCH-CORE-START*/
+/* ---- ব্যক্তি খোঁজার মূল অংশ (DOM ছাড়া, আলাদা পরীক্ষা করা যায়) ----
+   নাম ও পিতার নাম একসাথে মেলানো হয় (আংশিক/কাছাকাছি বানানও চলবে);
+   শুধু নাম দিলে নামে, শুধু পিতার নাম দিলে পিতার নামে খোঁজে।
+   একই নামে যতজন আছে সবাই ফলাফলে আসে। */
+var SP_ALIAS={
+"মো":"মোহাম্মদ","মোহাম্মাদ":"মোহাম্মদ","মুহাম্মদ":"মোহাম্মদ",
+"মুহাম্মাদ":"মোহাম্মদ","মহাম্মদ":"মোহাম্মদ","md":"মোহাম্মদ",
+"mohammad":"মোহাম্মদ","mohammed":"মোহাম্মদ","muhammad":"মোহাম্মদ",
+"আব্দুল":"আবদুল","abdul":"আবদুল",
+"উদ্দীন":"উদ্দিন","উদিন":"উদ্দিন","uddin":"উদ্দিন",
+"আহমেদ":"আহমদ","ahmed":"আহমদ","ahmad":"আহমদ",
+"হোসাইন":"হোসেন","হুসাইন":"হোসেন","হুসেন":"হোসেন",
+"hossain":"হোসেন","hossan":"হোসেন","husain":"হোসেন",
+"রহমাণ":"রহমান","rahman":"রহমান",
+"খাতোন":"খাতুন","khatun":"খাতুন","begum":"বেগম","islam":"ইসলাম",
+"আলী":"আলি","ali":"আলি","মিঞা":"মিয়া","mia":"মিয়া",
+"চৌধুরী":"চৌধুরি","chowdhury":"চৌধুরি","সরকার":"সরকার"
+};
+function spNormToken(s){
+var t=String(s||"").normalize("NFC").toLowerCase()
+.replace(/[\u200b-\u200d\ufeff]/g,"")
+.replace(/\u09af\u09bc/g,"\u09df")
+.replace(/\u09a1\u09bc/g,"\u09dc")
+.replace(/\u09a2\u09bc/g,"\u09dd")
+.replace(/[ঃ:.,;|()\[\]{}<>"'‘’“”`~!@#$%^&*_+=/\\-]/g,"")
+.replace(/[০-৯]/g,function(d){return String("০১২৩৪৫৬৭৮৯".indexOf(d));});
+if(SP_ALIAS[t])t=SP_ALIAS[t];
+/* OCR-এ গুলিয়ে যাওয়া কাছাকাছি অক্ষর এক করা */
+t=t.replace(/\u09c0/g,"\u09bf")          /* ী -> ি */
+.replace(/\u09c2/g,"\u09c1")             /* ূ -> ু */
+.replace(/ণ/g,"ন").replace(/শ/g,"স").replace(/ষ/g,"স")
+.replace(/\u09df/g,"য")                 /* য় -> য */
+.replace(/\u09dc/g,"ড").replace(/\u09dd/g,"ঢ");
+return t;
+}
+function spQueryTokens(q){
+return String(q||"").split(/\s+/).map(spNormToken)
+.filter(function(t){return t;});
+}
+function spEdit(a,b){
+var la=a.length,lb=b.length;
+if(Math.abs(la-lb)>2)return 3;
+var prev=[],cur=[],i,j;
+for(j=0;j<=lb;j++)prev[j]=j;
+for(i=1;i<=la;i++){
+cur[0]=i;
+for(j=1;j<=lb;j++){
+cur[j]=Math.min(prev[j]+1,cur[j-1]+1,
+prev[j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));
+}
+var tmp=prev;prev=cur;cur=tmp;
+}
+return prev[lb];
+}
+function spTokenMatch(q,w,strict){
+if(!q||!w)return false;
+if(q===w)return true;
+var mn=Math.min(q.length,w.length),mx=Math.max(q.length,w.length);
+if(mn>=3&&mn/mx>=(strict?0.85:0.6)&&
+(w.indexOf(q)!==-1||q.indexOf(w)!==-1))return true;
+if(mx>=8)return spEdit(q,w)<=2;
+if(mx>=4)return spEdit(q,w)<=1;
+return false;
+}
+/* wordsNorm[start] থেকে query মেলানো; মিললে শেষ index (exclusive)।
+   একটি শব্দে দুটি query-শব্দ জোড়া লেগে থাকলে বা একটি query-শব্দ
+   দুটি শব্দে ভাঙা থাকলেও মেলে। */
+function spMatchAt(wordsNorm,query,start){
+function rec(i,j){
+if(j>=query.length)return i;
+if(i>=wordsNorm.length)return -1;
+if(spTokenMatch(query[j],wordsNorm[i])){
+var r=rec(i+1,j+1);
+if(r!==-1)return r;
+}
+if(j+1<query.length&&
+spTokenMatch(query[j]+query[j+1],wordsNorm[i],true)){
+var r2=rec(i+1,j+2);
+if(r2!==-1)return r2;
+}
+if(i+1<wordsNorm.length&&
+spTokenMatch(query[j],wordsNorm[i]+wordsNorm[i+1],true)){
+var r3=rec(i+2,j+1);
+if(r3!==-1)return r3;
+}
+return -1;
+}
+return rec(start,0);
+}
+function spOccurrences(wordsNorm,query){
+var out=[];
+if(!query.length)return out;
+for(var i=0;i<wordsNorm.length;i++){
+var end=spMatchAt(wordsNorm,query,i);
+if(end>i){
+out.push({start:i,len:end-i});
+i=end-1;
+}
+}
+return out;
+}
+var SP_LABEL_STOP={"মাতা":1,"মাতার":1,"পিতা":1,"পিতার":1,"পেসা":1,
+"জন্ম":1,"ভোটার":1,"ঠিকানা":1,"স্বামি":1,"স্বামীর":1,"স্ত্রি":1,
+"স্ত্রীর":1,"নাম":1,"name":1,"father":1,"mother":1};
+/* "পিতা:" লেবেলের পরের নামটুকু বের করা (শুধু নামে খুঁজলে দেখানোর জন্য) */
+function spDetectAfterLabel(words,wordsNorm,from,to,labels){
+for(var i=from;i<Math.min(wordsNorm.length,to);i++){
+if(!labels[wordsNorm[i]])continue;
+var j=i+1;
+if(wordsNorm[j]==="নাম"||wordsNorm[j]==="name")j++;
+var start=j,count=0;
+while(j<wordsNorm.length&&count<4){
+if(SP_LABEL_STOP[wordsNorm[j]])break;
+count++;j++;
+if(/[,।]$/.test(words[j-1].text||words[j-1]))break;
+}
+if(count>0)return {start:start,len:count};
+return null;
+}
+return null;
+}
+function spSpanText(words,span){
+if(!span)return "";
+var parts=[];
+for(var i=span.start;i<span.start+span.len&&i<words.length;i++)
+parts.push(words[i].text||words[i]);
+return parts.join(" ").replace(/[,।]+$/,"");
+}
+/* span-এর ঠিক আগে পিতা/মাতা জাতীয় লেবেল আছে কি না
+   (মাঝে শুধু নাম/মোঃ/মোছাঃ থাকতে পারে) */
+function spPrecededByLabel(wordsNorm,start,labels){
+var k=start-1;
+while(k>=0&&["নাম","name","মোহাম্মদ","মোছা","মোসাম্মৎ","মোসা"]
+.indexOf(wordsNorm[k])!==-1)k--;
+return k>=0&&!!labels[wordsNorm[k]];
+}
+function spIsFatherOrMotherName(wordsNorm,start){
+return spPrecededByLabel(wordsNorm,start,
+{"পিতা":1,"পিতার":1,"মাতা":1,"মাতার":1,"স্বামি":1,"স্বামীর":1,
+"স্ত্রি":1,"স্ত্রীর":1,"father":1,"mother":1});
+}
+function spIsPersonNameLabel(wordsNorm,start){
+var k=start-1;
+while(k>=0&&["মোহাম্মদ","মোছা","মোসাম্মৎ","মোসা"]
+.indexOf(wordsNorm[k])!==-1)k--;
+if(k<0||(wordsNorm[k]!=="নাম"&&wordsNorm[k]!=="name"))return false;
+var prev=wordsNorm[k-1];
+return prev!=="পিতা"&&prev!=="পিতার"&&prev!=="মাতা"&&prev!=="মাতার";
+}
+/* pages: [{words:[{text,...}]}] -> [{page,nameSpan,fatherSpan,
+   nameText,fatherText,snippet}] */
+function spFindPersons(pages,nameQuery,fatherQuery){
+var nameQ=spQueryTokens(nameQuery),fatherQ=spQueryTokens(fatherQuery);
+var out=[];
+if(!nameQ.length&&!fatherQ.length)return out;
+pages.forEach(function(page,pi){
+var words=page.words||[];
+var wordsNorm=words.map(function(w){return spNormToken(w.text||w);});
+function snippet(span){
+var a=Math.max(0,span.start-2),b=Math.min(words.length,span.start+span.len+6);
+var parts=[];
+for(var i=a;i<b;i++)parts.push(words[i].text||words[i]);
+return parts.join(" ");
+}
+function pushMatch(nameSpan,fatherSpan){
+out.push({page:pi,nameSpan:nameSpan,fatherSpan:fatherSpan,
+nameText:spSpanText(words,nameSpan),
+fatherText:spSpanText(words,fatherSpan),
+snippet:snippet(nameSpan||fatherSpan)});
+}
+if(nameQ.length&&!fatherQ.length){
+spOccurrences(wordsNorm,nameQ).forEach(function(occ){
+if(spIsFatherOrMotherName(wordsNorm,occ.start))return;
+var father=spDetectAfterLabel(words,wordsNorm,
+occ.start+occ.len,occ.start+occ.len+48,
+{"পিতা":1,"পিতার":1,"father":1});
+pushMatch(occ,father);
+});
+return;
+}
+if(!nameQ.length&&fatherQ.length){
+spOccurrences(wordsNorm,fatherQ).forEach(function(occ){
+if(spIsPersonNameLabel(wordsNorm,occ.start))return;
+if(spPrecededByLabel(wordsNorm,occ.start,
+{"মাতা":1,"মাতার":1,"mother":1}))return;
+/* আগের "নাম:" লেবেল থেকে ব্যক্তির নাম বের করার চেষ্টা */
+var nameSpan=null;
+for(var i=occ.start-1;i>=Math.max(0,occ.start-48);i--){
+if(wordsNorm[i]==="নাম"||wordsNorm[i]==="name"){
+var prev=wordsNorm[i-1];
+if(prev==="পিতা"||prev==="পিতার"||prev==="মাতা"||prev==="মাতার")
+continue;
+nameSpan=spDetectAfterLabel(words,wordsNorm,i,i+1,
+{"নাম":1,"name":1});
+break;
+}
+}
+pushMatch(nameSpan,occ);
+});
+return;
+}
+/* নাম + পিতার নাম: একই ব্যক্তির এন্ট্রির ভেতরে দুটোই থাকতে হবে */
+var fatherOccs=spOccurrences(wordsNorm,fatherQ).filter(function(f){
+return !spIsPersonNameLabel(wordsNorm,f.start)&&
+!spPrecededByLabel(wordsNorm,f.start,{"মাতা":1,"মাতার":1,"mother":1});
+});
+spOccurrences(wordsNorm,nameQ).forEach(function(nameOcc){
+if(spIsFatherOrMotherName(wordsNorm,nameOcc.start))return;
+var nameEnd=nameOcc.start+nameOcc.len,best=null,bestGap=1e9;
+fatherOccs.forEach(function(f){
+/* পিতার নাম ব্যক্তির নামের পরেই থাকে — লেবেলসহ হলে একটু দূরে
+   হলেও চলবে, লেবেল ছাড়া (টেবিল) হলে একদম পাশে থাকতে হবে,
+   নইলে অন্য সারি/এন্ট্রির পিতা মিলে যাবে */
+if(f.start<nameEnd)return;
+var gap=f.start-nameEnd,barrier=false,k;
+var labelled=spPrecededByLabel(wordsNorm,f.start,
+{"পিতা":1,"পিতার":1,"father":1});
+if(!labelled){
+for(k=f.start-1;k>=Math.max(0,f.start-3);k--){
+if(spTokenMatch("পিতা",wordsNorm[k])||
+spTokenMatch("পিতার",wordsNorm[k]))labelled=true;
+}
+}
+if(labelled?gap>55:gap>3)return;
+for(k=nameEnd;k<f.start;k++){
+if((wordsNorm[k]==="নাম"||wordsNorm[k]==="name")&&
+!(k===f.start-1&&
+["পিতা","পিতার"].indexOf(wordsNorm[k-1])!==-1))
+barrier=true;
+}
+if(barrier)return;
+if(gap<bestGap){bestGap=gap;best=f;}
+});
+if(best)pushMatch(nameOcc,best);
+});
+});
+return out;
+}
+/*SP-SEARCH-CORE-END*/
+
+var ICON_SEARCH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5"/></svg>';
+var ICON_GALLERY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
+var ICON_CAMERA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+var ICON_PASTE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>';
+
+function setStatus(msg){if(els.status)els.status.textContent=msg||"";}
+function setProgress(frac){
+if(!els.progress)return;
+if(frac===null){els.progress.hidden=true;els.progressBar.style.width="0";return;}
+els.progress.hidden=false;
+els.progressBar.style.width=Math.max(0,Math.min(100,Math.round(frac*100)))+"%";
+}
+function loadScript(src){
+if(scriptCache[src])return scriptCache[src];
+scriptCache[src]=new Promise(function(resolve,reject){
+var s=document.createElement("script");
+s.src=src;
+s.onload=function(){resolve();};
+s.onerror=function(){delete scriptCache[src];reject(new Error("load"));};
+document.head.appendChild(s);
+});
+return scriptCache[src];
+}
+function queries(){
+return {name:els.nameInput?els.nameInput.value.trim():"",
+father:els.fatherInput?els.fatherInput.value.trim():""};
+}
+function allRead(){
+return items.length>0&&items.every(function(it){return !!it.ocr;});
+}
+function needsOcr(){
+var lang=els.lang?els.lang.value:"ben+eng";
+return items.some(function(it){
+return !it.ocr||(it.ocr.lang!=="embedded"&&it.ocr.lang!==lang);
+});
+}
+
+function buildSearchable(){
+spBtn=document.createElement("button");
+spBtn.type="button";
+spBtn.id="searchableTab";
+spBtn.className="studio-tab searchable-tab";
+spBtn.setAttribute("aria-pressed","false");
+spBtn.innerHTML=ICON_SEARCH+"<span>Searchable PDF Maker</span>";
+spBtn.addEventListener("click",function(){setSearchable(true);});
+
+spSec=document.createElement("section");
+spSec.id="searchableSection";
+spSec.setAttribute("aria-label","Searchable PDF Maker");
+spSec.hidden=true;
+spSec.innerHTML=
+'<div class="pdf-wrap">'
++'<div class="pdf-main">'
++'<div class="pdf-upload">'
++'<div class="pdf-upload-icon sp-upload-icon">'+ICON_SEARCH+'</div>'
++'<h2>Searchable PDF Maker</h2>'
++'<p>ভোটার লিস্টের PDF আপলোড করুন, তারপর নাম ও পিতার নাম লিখে খুঁজুন —<br>'
++'ওই নামে মোট কতজন আছে আর প্রত্যেকে কোথায় আছে, দাগ দিয়ে দেখিয়ে দেবে।<br>'
++'ফাইল এই ব্রাউজারেই থাকে, কোথাও আপলোড হয় না।</p>'
++'<div class="pdf-upload-btns">'
++'<button type="button" class="pdf-btn pdf-btn-cream" data-act="gallery">'+ICON_GALLERY+'<span>ভোটার লিস্টের PDF / ছবি নিন</span></button>'
++'<button type="button" class="pdf-btn pdf-btn-ghost" data-act="camera">'+ICON_CAMERA+'<span>ছবি তুলুন</span></button>'
++'<button type="button" class="pdf-btn pdf-btn-ghost" data-act="paste">'+ICON_PASTE+'<span>কপি করা ছবি পেস্ট করুন</span></button>'
++'</div>'
++'<input type="file" class="sp-gallery-input" accept="image/jpeg,image/png,image/webp,application/pdf,.jpg,.jpeg,.png,.webp,.pdf" multiple hidden aria-label="গ্যালারি থেকে ভোটার লিস্টের PDF বা ছবি বেছে নিন">'
++'<input type="file" class="sp-camera-input" accept="image/*" capture="environment" hidden aria-label="ক্যামেরা দিয়ে ছবি তুলুন">'
++'</div>'
++'<div class="sp-searchpanel">'
++'<p class="sp-search-title">কার নাম খুঁজবেন?</p>'
++'<div class="sp-fields">'
++'<div class="sp-field"><label for="spNameInput">নাম</label>'
++'<input type="search" id="spNameInput" class="sp-input sp-name-input" '
++'placeholder="যেমন: আব্দুল করিম" aria-label="নাম" autocomplete="off"></div>'
++'<div class="sp-field"><label for="spFatherInput">পিতার নাম</label>'
++'<input type="search" id="spFatherInput" class="sp-input sp-father-input" '
++'placeholder="যেমন: আব্দুল হক" aria-label="পিতার নাম" autocomplete="off"></div>'
++'<button type="button" class="pdf-btn pdf-btn-cream sp-search-btn">'
++ICON_SEARCH+'<span>খুঁজুন</span></button>'
++'</div>'
++'<div class="sp-progress" hidden><div class="sp-progress-bar"></div></div>'
++'<p class="sp-status" aria-live="polite"></p>'
++'<div class="sp-langrow"><label for="spLang">লেখার ভাষা</label>'
++'<select id="spLang"><option value="ben+eng" selected>বাংলা + English</option>'
++'<option value="ben">শুধু বাংলা</option>'
++'<option value="eng">শুধু English</option></select>'
++'<span>PDF-এর ভেতরে লেখা থাকলে সরাসরি খুঁজবে; ছবি হলে লেখা পড়ে খুঁজবে — প্রথমবার ইন্টারনেট লাগবে।</span></div>'
++'</div>'
++'<div class="sp-results" hidden>'
++'<p class="sp-count-big" aria-live="polite"></p>'
++'<div class="sp-match-list"></div>'
++'<div class="sp-nav" hidden>'
++'<button type="button" class="pdf-btn pdf-btn-ghost sp-prev">↑ আগের জন</button>'
++'<span class="sp-nav-pos"></span>'
++'<button type="button" class="pdf-btn pdf-btn-ghost sp-next">পরের জন ↓</button>'
++'</div>'
++'<div class="sp-crop" hidden>'
++'<p class="sp-crop-head"></p>'
++'<img alt="খুঁজে পাওয়া ব্যক্তির জায়গাটা বড় করে">'
++'</div>'
++'<div class="sp-preview" hidden>'
++'<p class="sp-preview-head"></p>'
++'<div class="sp-preview-wrap"><img alt="পেজের ছবি">'
++'<div class="sp-preview-boxes"></div></div>'
++'</div>'
++'</div>'
++'<div class="pdf-list-head" hidden><p class="pdf-list-title"></p>'
++'<button type="button" class="pdf-btn pdf-btn-ghost pdf-clear">সব মুছুন</button></div>'
++'<div class="pdf-grid"></div>'
++'<p class="pdf-empty">এখনো ভোটার লিস্ট যোগ করা হয়নি।<br>ওপর থেকে PDF/ছবি বেছে নিন, ছবি তুলুন, অথবা কপি করা ছবি পেস্ট করুন।</p>'
++'</div>'
++'</div>';
+
+els={
+upload:spSec.querySelector(".pdf-upload"),
+galleryInput:spSec.querySelector(".sp-gallery-input"),
+cameraInput:spSec.querySelector(".sp-camera-input"),
+nameInput:spSec.querySelector(".sp-name-input"),
+fatherInput:spSec.querySelector(".sp-father-input"),
+searchBtn:spSec.querySelector(".sp-search-btn"),
+progress:spSec.querySelector(".sp-progress"),
+progressBar:spSec.querySelector(".sp-progress-bar"),
+status:spSec.querySelector(".sp-status"),
+lang:spSec.querySelector("#spLang"),
+results:spSec.querySelector(".sp-results"),
+countBig:spSec.querySelector(".sp-count-big"),
+matchList:spSec.querySelector(".sp-match-list"),
+nav:spSec.querySelector(".sp-nav"),
+navPos:spSec.querySelector(".sp-nav-pos"),
+prevBtn:spSec.querySelector(".sp-prev"),
+nextBtn:spSec.querySelector(".sp-next"),
+crop:spSec.querySelector(".sp-crop"),
+cropHead:spSec.querySelector(".sp-crop-head"),
+cropImg:spSec.querySelector(".sp-crop img"),
+preview:spSec.querySelector(".sp-preview"),
+previewHead:spSec.querySelector(".sp-preview-head"),
+previewImg:spSec.querySelector(".sp-preview-wrap img"),
+previewBoxes:spSec.querySelector(".sp-preview-boxes"),
+listHead:spSec.querySelector(".pdf-list-head"),
+listTitle:spSec.querySelector(".pdf-list-title"),
+grid:spSec.querySelector(".pdf-grid"),
+empty:spSec.querySelector(".pdf-empty")
+};
+
+spSec.querySelector('[data-act="gallery"]').addEventListener("click",function(){els.galleryInput.click();});
+spSec.querySelector('[data-act="camera"]').addEventListener("click",function(){els.cameraInput.click();});
+spSec.querySelector('[data-act="paste"]').addEventListener("click",pasteFromClipboard);
+els.galleryInput.addEventListener("change",function(){
+addFiles(Array.prototype.slice.call(els.galleryInput.files||[]));
+els.galleryInput.value="";
+});
+els.cameraInput.addEventListener("change",function(){
+addFiles(Array.prototype.slice.call(els.cameraInput.files||[]));
+els.cameraInput.value="";
+});
+spSec.querySelector(".pdf-clear").addEventListener("click",function(){
+if(busy)return;
+items.forEach(function(it){URL.revokeObjectURL(it.url);});
+items=[];searched=false;matches=[];activeMatch=0;
+renderCards();renderResults();
+setStatus("ভোটার লিস্ট মুছে ফেলা হয়েছে। আবার PDF আপলোড করুন।");
+});
+els.searchBtn.addEventListener("click",doSearch);
+[els.nameInput,els.fatherInput].forEach(function(input){
+input.addEventListener("keydown",function(e){
+if(e.key!=="Enter")return;
+e.preventDefault();
+doSearch();
+});
+input.addEventListener("input",function(){
+var q=queries();
+if(!q.name&&!q.father){
+searched=false;matches=[];activeMatch=0;
+renderCards();renderResults();setStatus("");
+return;
+}
+if(items.length&&allRead()&&!needsOcr()){
+searched=true;activeMatch=0;
+computeMatches();renderCards();renderResults();
+}else if(items.length){
+setStatus("“খুঁজুন” বাটনে চাপ দিন — লিস্টের লেখা পড়ে খুঁজে দেবে।");
+}else{
+setStatus("আগে ভোটার লিস্টের PDF আপলোড করুন, তারপর খুঁজুন।");
+}
+});
+});
+els.prevBtn.addEventListener("click",function(){gotoMatch(-1);});
+els.nextBtn.addEventListener("click",function(){gotoMatch(1);});
+["dragenter","dragover"].forEach(function(ev){
+spSec.addEventListener(ev,function(e){e.preventDefault();els.upload.classList.add("pdf-drag");});
+});
+["dragleave","drop"].forEach(function(ev){
+spSec.addEventListener(ev,function(e){e.preventDefault();els.upload.classList.remove("pdf-drag");});
+});
+spSec.addEventListener("drop",function(e){
+var files=e.dataTransfer?Array.prototype.slice.call(e.dataTransfer.files||[]):[];
+if(files.length)addFiles(files);
+});
+renderCards();renderResults();
+}
+
+function isImageFile(f){
+if(!f)return false;
+if(f.type&&f.type.indexOf("image/")===0)return true;
+return /\.(jpe?g|png|webp)$/i.test(f.name||"");
+}
+function isPdfFile(f){
+if(!f)return false;
+return f.type==="application/pdf"||/\.pdf$/i.test(f.name||"");
+}
+function loadImageEl(url){
+return new Promise(function(resolve,reject){
+var img=new Image();
+img.onload=function(){resolve(img);};
+img.onerror=function(){reject(new Error("load"));};
+img.src=url;
+});
+}
+function addFiles(files){
+if(busy){setStatus("কাজ চলছে, একটু অপেক্ষা করুন।");return;}
+var accepted=files.filter(function(f){return isImageFile(f)||isPdfFile(f);});
+if(!accepted.length){
+setStatus("কোনো PDF বা ছবি পাওয়া যায়নি। ভোটার লিস্টের PDF বা JPG/PNG ছবি বেছে নিন।");
+return;
+}
+setStatus("ফাইল যোগ হচ্ছে…");
+var chain=Promise.resolve(),added=0,failed=0,skipped=0,truncated=0;
+accepted.forEach(function(file){
+chain=chain.then(function(){
+if(items.length>=MAX_ITEMS){skipped++;return null;}
+if(isPdfFile(file)){
+return addPdfFile(file).then(function(res){
+added+=res.added;
+truncated+=res.truncated||0;
+if(res.added===0)failed++;
+},function(){failed++;});
+}
+var url=URL.createObjectURL(file);
+return loadImageEl(url).then(function(img){
+if(items.length>=MAX_ITEMS){URL.revokeObjectURL(url);skipped++;return;}
+items.push({blob:file,url:url,
+name:file.name||("ছবি "+bn(items.length+1)),
+w:img.naturalWidth||img.width,h:img.naturalHeight||img.height,
+sourceText:false,ocr:null});
+added++;
+},function(){URL.revokeObjectURL(url);failed++;});
+});
+});
+chain.then(function(){
+searched=false;matches=[];activeMatch=0;
+renderCards();renderResults();
+var msg="";
+if(added)msg+=bn(added)+"টি পেজ যোগ হয়েছে। ";
+if(truncated)msg+="একবারে সর্বোচ্চ "+bn(MAX_ITEMS)+"টি পেজ নেওয়া যায়, বাকি "
++bn(truncated)+"টি পেজ বাদ গেছে। ";
+else if(skipped)msg+="একবারে সর্বোচ্চ "+bn(MAX_ITEMS)+"টি পেজ দেওয়া যাবে। ";
+if(failed)msg+=bn(failed)+"টি ফাইল পড়া যায়নি (PDF পাসওয়ার্ড-দেওয়া হলে খুলবে না)। ";
+setStatus(msg||"ফাইল পড়া যায়নি। অন্য PDF বা ছবি দিয়ে চেষ্টা করুন।");
+var q=queries();
+if(added&&(q.name||q.father)){
+doSearch();
+}else if(added){
+setStatus(msg+"এবার ওপরে নাম ও পিতার নাম লিখে “খুঁজুন” চাপ দিন।");
+}
+});
+}
+/* PDF-এর ভেতরের লেখা (থাকলে) শব্দের অবস্থানসহ বের করা */
+function embeddedWords(page,viewport,canvasW,canvasH){
+return page.getTextContent().then(function(tc){
+var words=[],scale=viewport.scale||1;
+(tc.items||[]).forEach(function(item){
+var str=(item.str||"").trim();
+if(!str)return;
+var tx=window.pdfjsLib.Util.transform(viewport.transform,item.transform);
+var x=tx[4],baseline=tx[5];
+var fontH=Math.sqrt(tx[2]*tx[2]+tx[3]*tx[3])||(item.height||10)*scale;
+var totalW=Math.max(1,(item.width||str.length*fontH*0.5)*scale);
+var parts=str.split(/\s+/);
+var totalChars=parts.join("").length+parts.length-1;
+var cx=x;
+parts.forEach(function(part){
+var w=totalW*(part.length/Math.max(1,totalChars));
+words.push({text:part,x0:cx,y0:baseline-fontH*0.85,
+x1:cx+w,y1:baseline+fontH*0.25});
+cx+=w+totalW/Math.max(1,totalChars);
+});
+});
+var text=words.map(function(w){return w.text;}).join(" ");
+var bengali=(text.match(/[\u0980-\u09ff]/g)||[]).length;
+var weird=(text.match(/[\u00c0-\u00ff\u2010-\u2027]/g)||[]).length;
+if(words.length<8||text.length<40)return null;
+/* পুরনো Bijoy ফন্টের ভাঙা লেখা হলে OCR-ই ভালো */
+if(bengali===0&&weird>10)return null;
+return {lang:"embedded",text:text,words:words,
+imgW:canvasW,imgH:canvasH};
+}).catch(function(){return null;});
+}
+function addPdfFile(file){
+return loadScript(PDFJS_SRC).then(function(){
+if(!window.pdfjsLib)throw new Error("pdfjs");
+window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_WORKER;
+return file.arrayBuffer();
+}).then(function(buf){
+return window.pdfjsLib.getDocument({data:buf}).promise;
+}).then(function(doc){
+var room=MAX_ITEMS-items.length;
+var count=Math.min(doc.numPages,room);
+var chain=Promise.resolve(),added=0;
+for(var p=1;p<=count;p++){
+(function(pageNo){
+chain=chain.then(function(){
+setStatus("PDF-এর পেজ তৈরি হচ্ছে… "+bn(pageNo)+"/"+bn(doc.numPages));
+return doc.getPage(pageNo);
+}).then(function(page){
+var base=page.getViewport({scale:1});
+var scale=Math.min(2.6,3200/Math.max(base.width,base.height));
+var viewport=page.getViewport({scale:scale});
+var canvas=document.createElement("canvas");
+canvas.width=Math.max(1,Math.round(viewport.width));
+canvas.height=Math.max(1,Math.round(viewport.height));
+var ctx=canvas.getContext("2d");
+ctx.fillStyle="#ffffff";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+return page.render({canvasContext:ctx,viewport:viewport}).promise
+.then(function(){
+return Promise.all([canvasJpeg(canvas,0.92),
+embeddedWords(page,viewport,canvas.width,canvas.height)]);
+})
+.then(function(res){
+var blob=res[0],embedded=res[1];
+items.push({blob:blob,url:URL.createObjectURL(blob),
+name:(file.name||"PDF")+" — পেজ "+bn(pageNo),
+w:canvas.width,h:canvas.height,
+sourceText:!!embedded,ocr:embedded});
+added++;
+});
+});
+})(p);
+}
+return chain.then(function(){
+var truncated=Math.max(0,doc.numPages-count);
+if(doc.destroy)doc.destroy();
+return {added:added,truncated:truncated};
+});
+});
+}
+function pasteFromClipboard(){
+if(!navigator.clipboard||!navigator.clipboard.read){
+setStatus("এখানে পেস্ট করা যাচ্ছে না। গ্যালারি থেকে PDF/ছবি বেছে নিন।");return;
+}
+navigator.clipboard.read().then(function(clipItems){
+var files=[],chain=Promise.resolve();
+clipItems.forEach(function(ci){
+var type=(ci.types||[]).filter(function(t){return t.indexOf("image/")===0;})[0];
+if(type)chain=chain.then(function(){return ci.getType(type);}).then(function(blob){
+files.push(new File([blob],"paste-"+(files.length+1)+".png",{type:blob.type||type}));
+});
+});
+return chain.then(function(){return files;});
+}).then(function(files){
+if(files.length)addFiles(files);
+else setStatus("কপি করা কোনো ছবি পাওয়া যায়নি। আগে ছবিটা কপি করুন।");
+},function(){
+setStatus("এখানে পেস্ট করা যাচ্ছে না। গ্যালারি থেকে PDF/ছবি বেছে নিন।");
+});
+}
+document.addEventListener("paste",function(e){
+if(!spOpen||!e.clipboardData)return;
+var files=Array.prototype.slice.call(e.clipboardData.files||[])
+.filter(function(f){return isImageFile(f)||isPdfFile(f);});
+if(files.length){e.preventDefault();addFiles(files);}
+});
+
+function spanWords(item,span){
+var out=[];
+if(!item||!item.ocr||!span)return out;
+for(var i=span.start;i<span.start+span.len;i++){
+if(item.ocr.words[i])out.push(item.ocr.words[i]);
+}
+return out;
+}
+function boxEl(item,word,active){
+var d=document.createElement("div");
+d.className="sp-box"+(active?" active":"");
+var W=(item.ocr&&item.ocr.imgW)||item.w||1;
+var H=(item.ocr&&item.ocr.imgH)||item.h||1;
+var padX=W*0.004,padY=H*0.004;
+var x0=Math.max(0,word.x0-padX),y0=Math.max(0,word.y0-padY);
+var x1=Math.min(W,word.x1+padX),y1=Math.min(H,word.y1+padY);
+d.style.left=(x0/W*100)+"%";
+d.style.top=(y0/H*100)+"%";
+d.style.width=Math.max(0.8,(x1-x0)/W*100)+"%";
+d.style.height=Math.max(1.2,(y1-y0)/H*100)+"%";
+return d;
+}
+function renderCards(){
+if(!spSec)return;
+els.listHead.hidden=items.length===0;
+els.empty.hidden=items.length!==0;
+els.listTitle.textContent=items.length
+?("ভোটার লিস্ট — "+bn(items.length)+"টি পেজ"):"";
+els.searchBtn.disabled=busy;
+els.grid.innerHTML="";
+items.forEach(function(it,i){
+var card=document.createElement("div");
+card.className="pdf-card";
+card.innerHTML=
+'<div class="pdf-thumb"><div class="sp-thumbwrap"><img alt="">'
++'<div class="sp-thumb-boxes"></div></div>'
++'<span class="pdf-page-no">পেজ '+bn(i+1)+'</span></div>'
++'<div class="pdf-card-info"><p class="pdf-card-name"></p>'
++'<p class="pdf-card-meta">'+bn(it.w)+" × "+bn(it.h)
++(it.sourceText?" • PDF-এর লেখা আছে ✓"
+:(it.ocr?" • লেখা পড়া হয়েছে ✓":""))+'</p></div>'
++'<div class="pdf-card-btns">'
++'<button type="button" data-move="-1" aria-label="আগের পেজে নিন"'+(i===0?" disabled":"")+'>↑</button>'
++'<button type="button" data-move="1" aria-label="পরের পেজে নিন"'+(i===items.length-1?" disabled":"")+'>↓</button>'
++'<button type="button" data-remove="1" aria-label="এই পেজ মুছুন">✕</button>'
++'</div>';
+var img=card.querySelector("img");
+img.src=it.url;img.alt=it.name;
+card.querySelector(".pdf-card-name").textContent=it.name;
+card.querySelector(".pdf-card-name").title=it.name;
+if(it.ocr&&matches.length){
+var thumbBoxes=card.querySelector(".sp-thumb-boxes");
+matches.forEach(function(m,mi){
+if(m.page!==i)return;
+spanWords(it,m.nameSpan).concat(spanWords(it,m.fatherSpan))
+.forEach(function(w){
+thumbBoxes.appendChild(boxEl(it,w,mi===activeMatch));
+});
+});
+if(matches[activeMatch]&&matches[activeMatch].page===i)
+card.classList.add("sp-card-active");
+}
+card.addEventListener("click",function(e){
+if(busy)return;
+var btn=e.target.closest?e.target.closest("button"):null;
+if(!btn)return;
+if(btn.hasAttribute("data-remove")){
+URL.revokeObjectURL(it.url);
+items.splice(i,1);
+if(searched)computeMatches();
+renderCards();renderResults();
+setStatus("পেজ মুছে ফেলা হয়েছে। এখন "+bn(items.length)+"টি পেজ আছে।");
+}else if(btn.hasAttribute("data-move")){
+var j=i+parseInt(btn.getAttribute("data-move"),10);
+if(j<0||j>=items.length)return;
+var tmp=items[i];items[i]=items[j];items[j]=tmp;
+if(searched)computeMatches();
+renderCards();renderResults();
+setStatus("পেজের ক্রম বদলানো হয়েছে।");
+}
+});
+els.grid.appendChild(card);
+});
+}
+function computeMatches(){
+var q=queries();
+var pages=items.map(function(it){
+return {words:it.ocr?it.ocr.words:[]};
+});
+matches=spFindPersons(pages,q.name,q.father);
+if(activeMatch>=matches.length)activeMatch=Math.max(0,matches.length-1);
+if(activeMatch<0)activeMatch=0;
+return matches;
+}
+function countMessage(){
+var q=queries(),n=matches.length;
+if(n>0){
+if(q.name&&q.father)
+return "“"+q.name+"” নামে, পিতা “"+q.father+"” — মোট "+bn(n)+" জন পাওয়া গেছে ✓";
+if(q.name)
+return "“"+q.name+"” নামে মোট "+bn(n)+" জন পাওয়া গেছে ✓";
+return "পিতা “"+q.father+"” নামে মোট "+bn(n)+" জন পাওয়া গেছে ✓";
+}
+if(q.name&&q.father)
+return "দুঃখিত, “"+q.name+"” নামে পিতা “"+q.father+"” মিলিয়ে কাউকে পাওয়া যায়নি। "
++"বানান ঠিক আছে কি না দেখুন, অথবা শুধু নাম লিখে আবার খুঁজুন।";
+if(q.name)
+return "দুঃখিত, “"+q.name+"” নামে কাউকে পাওয়া যায়নি। "
++"বানান ঠিক আছে কি না দেখুন, অথবা নামের একটা অংশ (যেমন: করিম) লিখে আবার খুঁজুন।";
+return "দুঃখিত, পিতা “"+q.father+"” নামে কাউকে পাওয়া যায়নি। "
++"বানান ঠিক আছে কি না দেখুন, অথবা পিতার নামের একটা অংশ লিখে আবার খুঁজুন।";
+}
+function renderResults(scrollToCrop){
+if(!spSec)return;
+if(!searched){
+els.results.hidden=true;
+return;
+}
+els.results.hidden=false;
+els.countBig.textContent=countMessage();
+els.countBig.classList.toggle("sp-notfound",matches.length===0);
+els.matchList.innerHTML="";
+matches.forEach(function(m,mi){
+var btn=document.createElement("button");
+btn.type="button";
+btn.className="sp-match"+(mi===activeMatch?" active":"");
+btn.setAttribute("aria-label",
+bn(mi+1)+" নম্বর জন, পেজ "+bn(m.page+1)+" — বড় করে দেখুন");
+var no=document.createElement("span");
+no.className="sp-match-no";no.textContent=bn(mi+1);
+var body=document.createElement("span");
+body.className="sp-match-body";
+var nameEl=document.createElement("span");
+nameEl.className="sp-match-name";
+nameEl.textContent=m.nameText||("(নাম পড়া যায়নি)");
+body.appendChild(nameEl);
+if(m.fatherText){
+var fEl=document.createElement("span");
+fEl.className="sp-match-father";
+fEl.textContent="পিতা: "+m.fatherText;
+body.appendChild(fEl);
+}
+if(m.snippet){
+var sEl=document.createElement("span");
+sEl.className="sp-match-snippet";
+sEl.textContent=m.snippet;
+body.appendChild(sEl);
+}
+var badge=document.createElement("span");
+badge.className="sp-page-badge";
+badge.textContent="পেজ "+bn(m.page+1);
+btn.appendChild(no);btn.appendChild(body);btn.appendChild(badge);
+btn.addEventListener("click",function(){
+activeMatch=mi;
+renderCards();renderResults(true);
+});
+els.matchList.appendChild(btn);
+});
+var has=matches.length>0;
+els.nav.hidden=!has;
+els.prevBtn.disabled=matches.length<=1;
+els.nextBtn.disabled=matches.length<=1;
+if(has){
+var m=matches[activeMatch];
+els.navPos.textContent=bn(matches.length)+" জনের মধ্যে "
++bn(activeMatch+1)+" নম্বর জন (পেজ "+bn(m.page+1)+")";
+showPreview(m);
+showCrop(m,scrollToCrop);
+}else{
+els.preview.hidden=true;
+els.crop.hidden=true;
+}
+}
+function showPreview(m){
+var item=items[m.page];
+if(!item)return;
+els.preview.hidden=false;
+els.previewHead.textContent="পুরো পেজ "+bn(m.page+1)
++" — নাম ও পিতার নামে হলুদ দাগ দেওয়া হয়েছে";
+if(els.previewImg.getAttribute("src")!==item.url){
+els.previewImg.src=item.url;
+els.previewImg.alt="পেজ "+bn(m.page+1)+"-এর ছবি";
+}
+els.previewBoxes.innerHTML="";
+matches.forEach(function(mm,mi){
+if(mm.page!==m.page)return;
+spanWords(item,mm.nameSpan).concat(spanWords(item,mm.fatherSpan))
+.forEach(function(w){
+els.previewBoxes.appendChild(boxEl(item,w,mi===activeMatch));
+});
+});
+}
+/* ওই ব্যক্তির এন্ট্রির জায়গাটা কেটে বড় করে, দাগসহ */
+function showCrop(m,scrollToCrop){
+var item=items[m.page];
+if(!item||!item.ocr){els.crop.hidden=true;return;}
+var words=spanWords(item,m.nameSpan).concat(spanWords(item,m.fatherSpan));
+if(!words.length){els.crop.hidden=true;return;}
+var token=++cropToken;
+els.crop.hidden=false;
+els.cropHead.textContent="বড় করে দেখুন — পেজ "+bn(m.page+1)
++(m.nameText?" · "+m.nameText:"");
+decodeForCanvas(item).then(function(src){
+if(token!==cropToken){if(src.close)src.close();return null;}
+var natW=src.width||src.naturalWidth,natH=src.height||src.naturalHeight;
+var sx=natW/(item.ocr.imgW||natW),sy=natH/(item.ocr.imgH||natH);
+var x0=1e12,y0=1e12,x1=-1e12,y1=-1e12;
+words.forEach(function(w){
+x0=Math.min(x0,w.x0*sx);y0=Math.min(y0,w.y0*sy);
+x1=Math.max(x1,w.x1*sx);y1=Math.max(y1,w.y1*sy);
+});
+var unionW=x1-x0,unionH=Math.max(1,y1-y0);
+var cropW=Math.min(natW,Math.max(unionW*1.7,natW*0.55));
+var cropX=Math.max(0,Math.min(natW-cropW,(x0+x1)/2-cropW/2));
+var cropY=Math.max(0,y0-natH*0.02);
+var cropH=Math.min(natH-cropY,
+Math.max(unionH*3.4,(y1-cropY)+natH*0.09,natH*0.16));
+var outW=Math.min(1200,Math.round(cropW*1.6));
+var outH=Math.max(1,Math.round(outW*cropH/cropW));
+var canvas=document.createElement("canvas");
+canvas.width=outW;canvas.height=outH;
+var ctx=canvas.getContext("2d");
+ctx.fillStyle="#ffffff";ctx.fillRect(0,0,outW,outH);
+ctx.drawImage(src,cropX,cropY,cropW,cropH,0,0,outW,outH);
+if(src.close)src.close();
+var kx=outW/cropW,ky=outH/cropH;
+words.forEach(function(w){
+var rx=(w.x0*sx-cropX)*kx,ry=(w.y0*sy-cropY)*ky;
+var rw=Math.max(6,(w.x1-w.x0)*sx*kx),rh=Math.max(8,(w.y1-w.y0)*sy*ky);
+ctx.fillStyle="rgba(255,213,79,0.45)";
+ctx.fillRect(rx-3,ry-2,rw+6,rh+4);
+ctx.strokeStyle="#e65100";ctx.lineWidth=3;
+ctx.strokeRect(rx-3,ry-2,rw+6,rh+4);
+});
+return canvasJpeg(canvas,0.92);
+}).then(function(blob){
+if(!blob||token!==cropToken)return;
+if(cropUrl)URL.revokeObjectURL(cropUrl);
+cropUrl=URL.createObjectURL(blob);
+els.cropImg.src=cropUrl;
+if(scrollToCrop)
+els.crop.scrollIntoView({behavior:"smooth",block:"nearest"});
+}).catch(function(){
+if(token===cropToken)els.crop.hidden=true;
+});
+}
+function gotoMatch(dir){
+if(!matches.length)return;
+activeMatch=((activeMatch+dir)%matches.length+matches.length)%matches.length;
+renderCards();renderResults(true);
+}
+function doSearch(){
+if(busy)return;
+var q=queries();
+if(!q.name&&!q.father){
+setStatus("আগে নাম বা পিতার নাম লিখুন, তারপর “খুঁজুন” চাপ দিন।");
+els.nameInput.focus();
+return;
+}
+if(!items.length){
+setStatus("আগে ভোটার লিস্টের PDF আপলোড করুন, তারপর খুঁজুন।");
+return;
+}
+var finish=function(){
+searched=true;activeMatch=0;
+computeMatches();renderCards();renderResults();
+setStatus(matches.length
+?("খোঁজা হয়ে গেছে ✓ নিচে "+bn(matches.length)+" জনের তালিকা দেখুন — "
++"যেকোনো একজনে চাপ দিলে তার জায়গাটা বড় করে দেখাবে।")
+:"খোঁজা হয়ে গেছে, কিন্তু কাউকে পাওয়া যায়নি। নিচে কারণ ও পরামর্শ দেখুন।");
+els.results.scrollIntoView({behavior:"smooth",block:"nearest"});
+};
+if(needsOcr()){
+setStatus("লিস্টের লেখা পড়া হচ্ছে, তারপর খুঁজে দেবে…");
+runOcr().then(function(ok){
+if(ok)finish();
+});
+}else{
+finish();
+}
+}
+
+function decodeForCanvas(item){
+if(window.createImageBitmap){
+return createImageBitmap(item.blob,{imageOrientation:"from-image"})
+.catch(function(){return createImageBitmap(item.blob);})
+.catch(function(){return loadImageEl(item.url);});
+}
+return loadImageEl(item.url);
+}
+function canvasJpeg(canvas,quality){
+return new Promise(function(resolve,reject){
+if(canvas.toBlob){
+canvas.toBlob(function(blob){
+if(blob)resolve(blob);else reject(new Error("jpeg"));
+},"image/jpeg",quality||0.92);
+}else{
+try{
+var data=canvas.toDataURL("image/jpeg",quality||0.92).split(",")[1];
+var bin=atob(data),bytes=new Uint8Array(bin.length);
+for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+resolve(new Blob([bytes],{type:"image/jpeg"}));
+}catch(e){reject(e);}
+}
+});
+}
+/* লেখা পড়ার জন্য ছবি তৈরি: ছোট ছবি বড় করা, খুব বড় ছবি কমানো */
+function prepareOcrCanvas(item){
+return decodeForCanvas(item).then(function(src){
+var sw=src.width||src.naturalWidth,sh=src.height||src.naturalHeight;
+var long=Math.max(sw,sh),scale=1;
+if(long<1600)scale=Math.min(2,2200/long);
+else if(long>3200)scale=3200/long;
+var cw=Math.max(1,Math.round(sw*scale)),ch=Math.max(1,Math.round(sh*scale));
+var canvas=document.createElement("canvas");
+canvas.width=cw;canvas.height=ch;
+var ctx=canvas.getContext("2d");
+ctx.fillStyle="#ffffff";ctx.fillRect(0,0,cw,ch);
+ctx.drawImage(src,0,0,cw,ch);
+if(src.close)src.close();
+return {canvas:canvas,w:cw,h:ch};
+});
+}
+function ocrLogger(m){
+if(!m||!m.status)return;
+if(m.status==="recognizing text"){
+var pct=Math.round((m.progress||0)*100);
+setStatus("পেজ "+bn(currentPage)+"/"+bn(totalPages)
++"-এর লেখা পড়া হচ্ছে… "+bn(pct)+"%");
+if(totalPages>0)setProgress(((currentPage-1)+(m.progress||0))/totalPages);
+}else if(m.status==="loading language traineddata"){
+setStatus("ভাষার ফাইল নামানো হচ্ছে… প্রথমবার একটু সময় লাগতে পারে, ইন্টারনেট লাগবে।");
+}else if(m.status==="loading tesseract core"
+||m.status==="initializing tesseract"
+||m.status==="initializing api"){
+setStatus("লেখা পড়ার ব্যবস্থা তৈরি হচ্ছে…");
+}
+}
+function getWorker(lang){
+return loadScript(TESSERACT_SRC).then(function(){
+if(!window.Tesseract)throw new Error("ocr-load");
+if(worker&&workerLang===lang)return worker;
+var start=worker?worker.terminate().catch(function(){}):Promise.resolve();
+worker=null;workerLang="";
+return start.then(function(){
+return window.Tesseract.createWorker(lang,1,{logger:ocrLogger});
+}).then(function(w){
+worker=w;workerLang=lang;
+return w;
+});
+});
+}
+function extractWords(data){
+var words=[];
+if(data&&data.blocks){
+data.blocks.forEach(function(block){
+(block.paragraphs||[]).forEach(function(para){
+(para.lines||[]).forEach(function(line){
+(line.words||[]).forEach(function(w){words.push(w);});
+});
+});
+});
+}
+if(!words.length&&data&&data.words)words=data.words;
+return words.filter(function(w){
+return w&&w.text&&w.text.trim()&&w.bbox
+&&(typeof w.confidence!=="number"||w.confidence>=20);
+}).map(function(w){
+return {text:w.text.trim(),x0:w.bbox.x0,y0:w.bbox.y0,
+x1:w.bbox.x1,y1:w.bbox.y1};
+});
+}
+function runOcr(){
+if(busy||!items.length)return Promise.resolve(false);
+var lang=els.lang.value;
+busy=true;renderCards();setProgress(0);
+totalPages=items.length;
+setStatus("লেখা পড়ার ব্যবস্থা তৈরি হচ্ছে…");
+return getWorker(lang).then(function(w){
+var chain=Promise.resolve();
+items.forEach(function(item,i){
+chain=chain.then(function(){
+currentPage=i+1;
+if(item.ocr&&(item.ocr.lang===lang||item.ocr.lang==="embedded")){
+setProgress(currentPage/totalPages);
+return null;
+}
+setStatus("পেজ "+bn(currentPage)+"/"+bn(totalPages)
++"-এর লেখা পড়া হচ্ছে…");
+return prepareOcrCanvas(item).then(function(prep){
+return w.recognize(prep.canvas).then(function(result){
+var data=result&&result.data?result.data:{};
+item.ocr={lang:lang,text:data.text||"",
+words:extractWords(data),imgW:prep.w,imgH:prep.h};
+renderCards();
+setProgress(currentPage/totalPages);
+});
+});
+});
+});
+return chain;
+}).then(function(){
+busy=false;setProgress(null);renderCards();
+var anyText=items.some(function(it){
+return it.ocr&&(it.ocr.text||"").trim();
+});
+if(!anyText){
+setStatus("কোনো লেখা পাওয়া যায়নি। পরিষ্কার, সোজা ও বড় লেখার ছবি দিয়ে চেষ্টা করুন।");
+}
+return true;
+}).catch(function(){
+busy=false;setProgress(null);renderCards();
+if(worker){worker.terminate().catch(function(){});worker=null;workerLang="";}
+setStatus("লেখা পড়া যায়নি। ইন্টারনেট চালু আছে কি না দেখে আবার চেষ্টা করুন।");
+return false;
+});
+}
+
+function setPressed(btn,val){
+if(btn&&btn.getAttribute("aria-pressed")!==val)btn.setAttribute("aria-pressed",val);
+}
+function applySearchable(){
+document.body.classList.toggle("searchable-open",spOpen);
+if(spSec&&spSec.hidden===spOpen)spSec.hidden=!spOpen;
+setPressed(spBtn,spOpen?"true":"false");
+if(spOpen){
+var tabs=document.querySelectorAll(".studio-tab:not(.searchable-tab)");
+for(var i=0;i<tabs.length;i++)setPressed(tabs[i],"false");
+}
+}
+function setSearchable(open,clickedTab){
+spOpen=open;
+applySearchable();
+if(!open&&clickedTab){
+var tabs=document.querySelectorAll(".studio-tab:not(.searchable-tab)");
+for(var i=0;i<tabs.length;i++)
+setPressed(tabs[i],tabs[i]===clickedTab?"true":"false");
+setPressed(spBtn,"false");
+}
+}
+/* এই টুল খোলা অবস্থায় অন্য ট্যাবে ক্লিক: টুল বন্ধ, বাকিটা আগের মতোই */
+document.addEventListener("click",function(e){
+if(!spOpen)return;
+var t=e.target.closest?e.target.closest(".studio-tab:not(.searchable-tab)"):null;
+if(t)setSearchable(false,t);
+},true);
+
+function ensureSearchable(){
+var main=document.querySelector(".studio-main");
+var navDiv=document.querySelector(".studio-nav > div");
+if(!main||!navDiv)return;
+if(!spBtn)buildSearchable();
+var promptBtn=document.getElementById("promptTab");
+var pdfBtn=document.getElementById("pdfTab");
+if(!document.getElementById("searchableTab")){
+if(promptBtn&&promptBtn.parentNode===navDiv){
+navDiv.insertBefore(spBtn,promptBtn);
+}else{
+navDiv.appendChild(spBtn);
+}
+}
+/* ক্রম ঠিক রাখা: pdf -> Searchable PDF Maker -> prompt */
+if(spBtn.parentNode===navDiv){
+if(promptBtn&&promptBtn.parentNode===navDiv
+&&(spBtn.compareDocumentPosition(promptBtn)
+&Node.DOCUMENT_POSITION_PRECEDING)){
+navDiv.insertBefore(spBtn,promptBtn);
+}else if(pdfBtn&&pdfBtn.parentNode===navDiv
+&&(spBtn.compareDocumentPosition(pdfBtn)
+&Node.DOCUMENT_POSITION_FOLLOWING)){
+if(promptBtn&&promptBtn.parentNode===navDiv){
+navDiv.insertBefore(spBtn,promptBtn);
+}else{
+navDiv.insertBefore(spBtn,pdfBtn.nextSibling);
+}
+}
+}
+if(!document.getElementById("searchableSection"))main.appendChild(spSec);
+applySearchable();
+}
+ensureSearchable();
+var mo=new MutationObserver(function(){ensureSearchable();});
+mo.observe(document.documentElement,{childList:true,subtree:true,
+attributes:true,attributeFilter:["aria-pressed","hidden"]});
+})();
+</script>
+<style id="dorkari-links-tool">
+/* ===== বসের নির্দেশ 2027-01-01: নতুন টুল "দরকারি লিংক (Dorkari Links)"
+   (Searchable PDF Maker-এর পরে, prompt-এর আগে; হোম কার্ডেও একই জায়গায়,
+   বাকি সব কার্ডের মতো একই Midnight Indigo টাইলে চেইন-লিংক আইকন
+   + FREE ব্যাজ)। মোট ১৩৮টি লিংক, খুঁজে বের করা যায়, প্রতিটি
+   নতুন ট্যাবে খোলে। ডিজাইন আগের মতোই Midnight Indigo #212842 +
+   Vanilla Cream #F0E7D5। ===== */
+body.links-open{overflow:hidden!important}
+body.links-open .studio-main{height:100dvh;box-sizing:border-box;overflow:hidden;
+display:flex;flex-direction:column;padding-bottom:calc(var(--status-h) + 6px)!important}
+body.links-open .studio-main>section:not(#linksSection){display:none!important}
+body.tool-home-open .studio-main>#toolHome{display:block!important}
+#linksSection[hidden]{display:none!important}
+#linksSection:not([hidden]){flex:1 1 auto;min-height:0;display:flex;width:100%;
+box-sizing:border-box;font-family:var(--font-sans);color:var(--cream)}
+.links-wrap{flex:1 1 auto;min-height:0;overflow-y:auto;width:100%;
+padding:16px 18px 26px;box-sizing:border-box}
+.links-inner{max-width:1080px;margin:0 auto}
+.links-head{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.links-head-icon{flex:none;width:50px;height:50px;border-radius:14px;
+display:flex;align-items:center;justify-content:center;color:#fff;
+background:linear-gradient(145deg,#17705c,#14532d 45%,#212842);
+box-shadow:0 14px 24px -10px rgba(10,60,45,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.links-head-icon svg{width:26px;height:26px}
+.links-head h2{margin:0;font-size:20px;font-weight:700;line-height:1.4;color:var(--cream)}
+.links-head p{margin:2px 0 0;font-size:13px;line-height:1.6;color:var(--cream-dim)}
+.links-count{margin-left:auto;flex:none;padding:5px 14px;border-radius:999px;
+background:rgba(240,231,213,.1);border:1px solid var(--line);
+font-size:13px;font-weight:700;color:var(--cream)}
+.links-searchbar{position:sticky;top:-16px;z-index:3;margin-top:14px;
+padding:12px 0 10px;background:rgba(33,40,66,.97)}
+.links-search{display:flex;align-items:center;gap:9px;background:var(--ink-900);
+border:1.5px solid var(--cream-faint);border-radius:10px;padding:0 8px 0 14px;
+box-sizing:border-box}
+.links-search:focus-within{border-color:var(--cream)}
+.links-search svg{flex:none;width:19px;height:19px;color:var(--cream-dim)}
+.links-search input{flex:1 1 auto;min-width:0;min-height:48px;border:0;outline:0;
+background:transparent;color:var(--cream);font-family:var(--font-sans);
+font-size:15.5px}
+.links-search input::placeholder{color:var(--cream-dim)}
+.links-clear{flex:none;min-height:36px;padding:6px 13px;border-radius:7px;cursor:pointer;
+background:var(--cream);color:var(--ink);border:1px solid var(--cream);
+font-family:var(--font-sans);font-size:13px;font-weight:700}
+.links-clear[hidden]{display:none!important}
+.links-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.links-chip{min-height:38px;padding:7px 14px;border-radius:999px;cursor:pointer;
+background:var(--ink-900);border:1.5px solid var(--cream-faint);color:var(--cream);
+font-family:var(--font-sans);font-size:13.5px;font-weight:700;line-height:1.35;
+transition:background .14s ease,color .14s ease,border-color .14s ease}
+.links-chip:hover{border-color:var(--cream)}
+.links-chip[aria-pressed="true"]{background:var(--cream);color:var(--ink);
+border-color:var(--cream)}
+.links-chip:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+@media (max-width:639px){
+.links-chip{min-height:36px;padding:6px 11px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){
+.links-chip{transition:none}}
+.links-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));
+gap:10px;margin-top:6px}
+.link-item{display:flex;align-items:center;gap:11px;min-height:58px;
+padding:11px 13px;box-sizing:border-box;background:var(--ink-900);
+border:1px solid var(--line);border-radius:11px;color:var(--cream);
+text-decoration:none;transition:transform .14s ease,border-color .14s ease,background .14s ease}
+.link-item:hover{transform:translateY(-1px);border-color:var(--cream-faint);background:var(--ink-700)}
+.link-item:active{transform:scale(.99)}
+.link-item:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+.link-item[hidden]{display:none!important}
+.link-item-icon{flex:none;width:35px;height:35px;border-radius:10px;
+display:flex;align-items:center;justify-content:center;color:#fff;
+background:linear-gradient(145deg,#17705c,#212842)}
+.link-item-icon svg{width:18px;height:18px}
+.link-item-text{min-width:0}
+.link-item-name{display:block;font-size:14.5px;font-weight:600;line-height:1.45;
+overflow-wrap:break-word}
+.link-item-domain{display:block;margin-top:1px;font-size:11.5px;line-height:1.4;
+color:var(--cream-dim);overflow-wrap:anywhere}
+.links-empty{margin-top:22px;padding:26px 18px;text-align:center;
+background:var(--ink-900);border:1px dashed var(--cream-faint);border-radius:11px;
+font-size:15px;line-height:1.7;color:var(--cream-dim)}
+.links-empty[hidden]{display:none!important}
+/* হোম কার্ড: এখন সাতটি টুল */
+.tool-home-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+.tool-card:nth-child(6) .tool-card-name{font-size:15.5px}
+.studio-main .studio-tab.links-tab{flex:none!important}
+@media (max-width:1023px){
+.tool-home-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:899px){
+/* সাতটি ট্যাব ফোনে এক লাইনে: লম্বা নাম দুই লাইনে ভাঙবে, কাটবে না */
+.studio-main .studio-tab{flex:1.05 1 0!important}
+.studio-main .studio-tab.pdf-tab{flex:.5 1 0!important}
+.studio-main .studio-tab.searchable-tab{flex:1.45 1 0!important}
+.studio-main .studio-tab.prompt-tab{flex:1.1 1 0!important}
+.studio-main .studio-tab.links-tab{flex:1.35 1 0!important;font-size:10px!important;
+line-height:1.15!important;text-align:center}}
+@media (max-width:639px){
+.tool-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.links-wrap{padding:12px 13px 22px}
+.links-searchbar{top:-12px}
+.links-head-icon{width:44px;height:44px;border-radius:12px}
+.links-head h2{font-size:17.5px}
+.links-count{margin-left:0}
+.links-grid{grid-template-columns:1fr 1fr;gap:8px}
+.link-item{min-height:54px;padding:9px 10px;gap:8px}
+.link-item-icon{width:30px;height:30px;border-radius:8px}
+.link-item-icon svg{width:15px;height:15px}
+.link-item-name{font-size:13px}
+.link-item-domain{font-size:10.5px}}
+@media (prefers-reduced-motion:reduce){
+.link-item{transition:none}}
+</style>
+<script>
+(function(){
+"use strict";
+/* ===== দরকারি লিংক (Dorkari Links): ১৩৮টি লিংক, নাম দিয়ে খোঁজা যায়,
+   প্রতিটি নতুন ট্যাবে খোলে। ক্রম: Searchable PDF Maker -> দরকারি লিংক
+   -> prompt ট্যাব (ট্যাব ও হোম কার্ড দুটোতেই)। ===== */
+var linksOpen=false;
+var linksBtn=null,linksSec=null,linkItems=[],els={};
+var activeCat="all";
+var CATS=[["all","সব"],["gov","সরকারি"],["edu","শিক্ষা"],
+["visa","ভিসা / প্রবাসী"],["other","অন্যান্য"]];
+var CHAIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" '
++'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
++'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>'
++'<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+var LINKS=[["জন্ম নিবন্ধন চেক","https://bdris.gov.bd/br/check","gov"],["জাতীয় পরিচয়পত্র নতুন আবেদন","https://services.nidw.gov.bd/nid-pub/","gov"],["জন্ম নিবন্ধন সংশোধন আবেদন","https://bdris.gov.bd/br/correction","gov"],["খতিয়ান ডাউনলোড","https://dlrms.land.gov.bd/","gov"],["NID Wallet","https://play.google.com/store/search?q=NID%20Wallet&c=apps","gov"],["পুলিশ ক্লিয়ারেন্স আবেদন","https://pcc.police.gov.bd/","gov"],["ড্রাইভিং লাইসেন্স ম্যানুয়াল","https://brta.gov.bd/","gov"],["বয়স্ক, বিধবা, প্রতিবন্ধী ভাতা আবেদন","https://dss.bhata.gov.bd/","gov"],["BIN সার্টিফিকেট ডাউনলোড","https://vat.gov.bd/","gov"],["ট্রেন টিকিট বুকিং","https://eticket.railway.gov.bd/","other"],["ইন্ডিয়ান ভিসা আবেদন","https://www.ivacbd.com/","visa"],["নামজারি আবেদন","https://mutation.land.gov.bd/","gov"],["বিমান বাংলাদেশ এয়ার টিকিট","https://www.biman-airlines.com/","other"],["TIN সার্টিফিকেট ডাউনলোড","https://secure.incometax.gov.bd/TINHome","gov"],["অনলাইন GD আবেদন","https://gd.police.gov.bd/","gov"],["খাদ্য ব্যবস্থাপনা পর্যবেক্ষণ সিস্টেম","https://dgfood.gov.bd/","gov"],["BOESL","https://www.boesl.gov.bd/","visa"],["মৃত্যু নিবন্ধন চেক","https://bdris.gov.bd/dr/check","gov"],["সৌদি ভিসা চেক","https://visa.mofa.gov.sa/","visa"],["প্রবাসী ট্রেনিং TTC আবেদন","https://bmet.gov.bd/","visa"],["SSC / HSC রেজাল্ট","https://eboardresults.com/","edu"],["বাস টিকিট বুকিং","https://www.shohoz.com/bus-tickets","other"],["বিদ্যুতের মিটারের জন্য আবেদন","https://powerdivision.gov.bd/","gov"],["পাসপোর্ট অবস্থান যাচাই","https://www.epassport.gov.bd/authorization/application-status","visa"],["সৌদি ভিসা চেক-২","https://ksavisa.sa/","visa"],["প্রবাসী ট্রেনিং সার্টিফিকেট ডাউনলোড","https://bmet.gov.bd/","visa"],["TIN নতুন আবেদন","https://secure.incometax.gov.bd/","gov"],["অনলাইন বেতন নির্ধারণী","https://www.payfixation.gov.bd/","gov"],["টাইফয়েড-HPV টিকা নিবন্ধন","https://vaxepi.gov.bd/","gov"],["উন্মুক্ত বিশ্ববিদ্যালয় রেজাল্ট","https://bou.ac.bd/","edu"],["সৌদি GAMCA মেডিকেল রিপোর্ট","https://www.wafid.com/","visa"],["VAT রেজিস্ট্রেশন","https://vat.gov.bd/","gov"],["মুক্তিযোদ্ধা EMIS ডাউনলোড","https://mis.molwa.gov.bd/","gov"],["প্রাথমিক / ইবতেদায়ী সমাপনী রেজাল্ট","https://www.dpe.gov.bd/","edu"],["সৌদি ওকালা চেক","https://visa.mofa.gov.sa/Enjaz/GetVisaInformation/Person","visa"],["রাজশাহী কলেজ ভর্তি ও ফর্ম ফিলআপ","https://rc.gov.bd/","edu"],["সৌদি আরব MOFA চেক","https://visa.mofa.gov.sa/","visa"],["জাতীয় বিশ্ববিদ্যালয় আপডেট নোটিশ","https://www.nu.ac.bd/","edu"],["৭ কলেজ রেজাল্ট আর্কাইভ","https://collegeadmission.eis.du.ac.bd/","edu"],["ডিগ্রি অনার্স মাস্টার্স ফর্ম ফিলআপ","https://www.nu.ac.bd/","edu"],["ফাজিল রেজাল্ট","https://iau.edu.bd/","edu"],["জগন্নাথ বিশ্ববিদ্যালয় প্রবেশপত্র","https://www.jnu.ac.bd/","edu"],["কাতার ভিসা চেক","https://portal.moi.gov.qa/wps/portal/MOIInternet/services/inquiries/visaservices","visa"],["কাতার ছুটির মেয়াদ চেক","https://portal.moi.gov.qa/","visa"],["কারিগরি শিক্ষা বোর্ড ডিপ্লোমা রেজাল্ট","https://bteb.gov.bd/","edu"],["স্কয়ার হাসপাতাল ডাক্তার সিরিয়াল","https://www.squarehospital.com/","other"],["অনার্স ডিগ্রি বোর্ড চ্যালেঞ্জ","https://www.nu.ac.bd/","edu"],["SSC রেজাল্ট কুমিল্লা বোর্ড","https://comillaboard.gov.bd/","edu"],["সিঙ্গাপুর অ্যারাইভাল কার্ড","https://eservices.ica.gov.sg/sgarrivalcard/","visa"],["মুক্তিযোদ্ধা কল্যাণ ট্রাস্ট","https://muktijoddhakalyantrust.gov.bd/","gov"],["কাতার মেডিকেল অ্যাপয়েন্টমেন্ট","https://www.moph.gov.qa/","visa"],["HSC রেজাল্ট কুমিল্লা","https://comillaboard.gov.bd/","edu"],["মুক্তিযোদ্ধা মন্ত্রণালয় নোটিশ","https://molwa.gov.bd/","gov"],["মুক্তিযোদ্ধা জামুকা নোটিশ","https://jamuka.gov.bd/","gov"],["মাধ্যমিক উচ্চ মাধ্যমিক সব নোটিশ","https://dshe.gov.bd/","edu"],["বিদ্যুৎ মিটারের জন্য আবেদন (নতুন)","https://www.dpdc.gov.bd/","gov"],["কর পরিশোধ, ভূমি উন্নয়ন কর","https://ldtax.gov.bd/","gov"],["TCB ওয়েবসাইট","https://tcb.gov.bd/","gov"],["স্মার্ট ভূমি নকশা","https://dlrms.land.gov.bd/","gov"],["মৃত্যু নিবন্ধন আবেদন","https://bdris.gov.bd/","gov"],["জগন্নাথ বিশ্ববিদ্যালয় প্রবেশপত্র (২)","https://www.jnu.ac.bd/","edu"],["e-পাসপোর্ট আবেদন","https://www.epassport.gov.bd/","visa"],["e-চালান সরকারি ফি প্রদান","https://echallan.gov.bd/","gov"],["ভূমি উন্নয়ন কর হিসাব","https://ldtax.gov.bd/","gov"],["সরকারি চাকরি পোর্টাল","https://jobs.gov.bd/","gov"],["বাংলাদেশ জাতীয় তথ্য বাতায়ন","https://www.bangladesh.gov.bd/","gov"],["ডাক বিভাগ পার্সেল ট্র্যাকিং","https://www.bangladeshpost.gov.bd/","gov"],["BTRC IMEI চেক","https://btrc.gov.bd/","gov"],["প্রবাসী কল্যাণ সেবা","https://probashi.gov.bd/","visa"],["বাংলাদেশ ব্যাংক","https://www.bb.org.bd/","gov"],["ডিজিটাল ভূমি সেবা","https://land.gov.bd/","gov"],["দারাজ অনলাইন শপিং","https://www.daraz.com.bd/","other"],["রকমারি বই কেনা","https://www.rokomari.com/","other"],["চালডাল অনলাইন বাজার","https://chaldal.com/","other"],["পিকাবু ইলেকট্রনিক্স স্টোর","https://www.pickaboo.com/","other"],["ফুডপান্ডা ফুড ডেলিভারি","https://www.foodpanda.com.bd/","other"],["পাঠাও রাইড ও ডেলিভারি","https://pathao.com/","other"],["সহজ টিকিট বুকিং","https://www.shohoz.com/","other"],["মোবাইলদোকান মোবাইল দাম","https://www.mobiledokan.com/","other"],["GSMArena মোবাইল স্পেকস","https://www.gsmarena.com/","other"],["Medex ওষুধের তথ্য","https://medex.com.bd/","other"],["একাদশ শ্রেণি ভর্তি আবেদন","https://xiclassadmission.gov.bd/","edu"],["ইন্ডিয়া e-অ্যারাইভাল কার্ড","https://indianvisaonline.gov.in/earrival/","visa"],["সোনালী ব্যাংক বিল পে","https://www.sonalibank.com.bd/","gov"],["স্থলবন্দর যাত্রী নিবন্ধন BLPA","https://blpa.gov.bd/","visa"],["মালয়েশিয়া e-ভিসা চেক","https://malaysiavisa.imi.gov.my/","visa"],["ইন্ডিয়ান ট্রেন টিকিট IRCTC","https://www.irctc.co.in/","other"],["থাইল্যান্ড e-ভিসা","https://www.thaievisa.go.th/","visa"],["ইন্দোনেশিয়া ভিসা ঢাকা","https://kemlu.go.id/dhaka","visa"],["শ্রীলঙ্কা ETA ভিসা","https://eta.gov.lk/","visa"],["রোমানিয়া ওয়ার্ক ভিসা","https://workinromania.gov.ro/","visa"],["প্রাথমিক শিক্ষা অধিদপ্তর","https://www.dpe.gov.bd/","edu"],["প্রাথমিক বৃত্তি পরীক্ষার রেজাল্ট","https://www.dpe.gov.bd/","edu"],["শিক্ষা বোর্ড রেজাল্ট SSC/HSC/JSC","https://eboardresults.com/","edu"],["কওমি মাদরাসা বেফাক রেজাল্ট","https://befaqbd.org/","edu"],["মেডিকেল ভর্তি রেজাল্ট MBBS/BDS","https://dgme.gov.bd/","edu"],["জাতীয় বিশ্ববিদ্যালয় রেজাল্ট NU","https://www.nu.ac.bd/results","edu"],["শিক্ষক নিবন্ধন রেজাল্ট NTRCA","https://ntrca.gov.bd/","edu"],["স্কুল ভর্তি আবেদন GSA","https://gsa.teletalk.com.bd/","edu"],["বীর মুক্তিযোদ্ধা গেজেট অনুসন্ধান","https://molwa.gov.bd/","gov"],["চালের আবেদন লিংক VWB","https://vwb.gov.bd/","gov"],["অনলাইন আয়কর রিটার্ন জমা","https://etaxnbr.gov.bd/","gov"],["বিবাহ ও তালাক নিবন্ধন","https://www.marriage.gov.bd/","gov"],["myGov সরকারি সেবা","https://www.mygov.bd/","gov"],["সরকারি অফিসে অভিযোগ GRS","https://www.grs.gov.bd/","gov"],["ঢাকা ওয়াসা বিল চেক","https://billing.dhakawasa.org/","gov"],["ডেসকো বিদ্যুৎ বিল / প্রিপেইড","https://prepaid.desco.org.bd/","gov"],["গুচ্ছ বিশ্ববিদ্যালয় ভর্তি GST","https://gstadmission.ac.bd/","edu"],["ঢাকা মেট্রোপলিটন পুলিশ DMP","https://dmp.gov.bd/","gov"],["BRTA সার্ভিস পোর্টাল লাইসেন্স / গাড়ি","https://bsp.brta.gov.bd/","gov"],["বাংলাদেশ পুলিশ","https://www.police.gov.bd/","gov"],["একপে বিল পরিশোধ ekPay","https://ekpay.gov.bd/","gov"],["ভোক্তা অভিযোগ DNCRP","https://dncrp.com/","gov"],["হজ পোর্টাল নিবন্ধন","https://hajj.gov.bd/","visa"],["বিসিএস ও সরকারি কর্ম কমিশন BPSC","https://www.bpsc.gov.bd/","gov"],["পল্লী বিদ্যুৎ BREB","https://reb.gov.bd/","gov"],["নেসকো বিদ্যুৎ NESCO","https://nesco.gov.bd/","gov"],["ওয়েস্ট জোন বিদ্যুৎ WZPDCL","https://wzpdcl.gov.bd/","gov"],["তিতাস গ্যাস","https://titasgas.gov.bd/","gov"],["চট্টগ্রাম ওয়াসা","https://ctg-wasa.org.bd/","gov"],["খুলনা ওয়াসা","https://www.kwasa.org.bd/","gov"],["রাজশাহী ওয়াসা","https://rajshahiwasa.portal.gov.bd/","gov"],["সিলেট সিটি করপোরেশন","https://scc.gov.bd/","gov"],["ঢাকা উত্তর সিটি করপোরেশন","https://dncc.gov.bd/","gov"],["ঢাকা দক্ষিণ সিটি করপোরেশন","https://dscc.gov.bd/","gov"],["কোম্পানি নিবন্ধন RJSC","https://roc.gov.bd/","gov"],["ই-ট্রেড লাইসেন্স","https://www.etradelicense.gov.bd/","gov"],["সঞ্চয়পত্র / জাতীয় সঞ্চয়","https://www.nationalsavings.gov.bd/","gov"],["প্রবাসী কল্যাণ ব্যাংক","https://www.pkb.gov.bd/","visa"],["কর্মসংস্থান ব্যাংক","https://www.kb.gov.bd/","gov"],["পল্লী সঞ্চয় ব্যাংক","https://www.pallisanchaybank.gov.bd/","gov"],["সুপ্রিম কোর্ট / বিচার বিভাগ","https://www.supremecourt.gov.bd/","gov"],["সরকারি আইনি সহায়তা Legal Aid","https://www.nlaso.gov.bd/","gov"],["ইসলামিক ফাউন্ডেশন","https://islamicfoundation.gov.bd/","gov"],["নাগরিক সেবা","https://www.nagoriksheba.gov.bd/","gov"],["সরকারি চাকরির আবেদন All Jobs","https://alljobs.teletalk.com.bd/","gov"],["রিক্রুটিং এজেন্সি যাচাই RAIMS","https://raims.oep.gov.bd/agencies","visa"],["ওয়েজ আর্নার্স কল্যাণ বোর্ড","https://www.wewb.gov.bd/","visa"]];
+
+function bn(n){return String(n).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[+d];});}
+function setPressed(btn,val){
+if(btn&&btn.getAttribute("aria-pressed")!==val)btn.setAttribute("aria-pressed",val);
+}
+function domainOf(url){
+try{return new URL(url).hostname.replace(/^www\./,"");}catch(e){return "";}
+}
+function updateCount(shown,query){
+if(!els.count)return;
+els.count.textContent=(query||activeCat!=="all")
+?(bn(LINKS.length)+"টির মধ্যে "+bn(shown)+"টি দেখাচ্ছে")
+:("মোট "+bn(LINKS.length)+"টি লিংক");
+if(els.empty)els.empty.hidden=shown>0;
+if(els.clear)els.clear.hidden=!query;
+}
+function filterLinks(){
+var q=(els.search.value||"").trim().toLowerCase();
+var shown=0;
+for(var i=0;i<linkItems.length;i++){
+var match=(activeCat==="all"||linkItems[i].cat===activeCat)
+&&(!q||linkItems[i].name.toLowerCase().indexOf(q)>-1);
+linkItems[i].el.hidden=!match;
+if(match)shown++;
+}
+updateCount(shown,q);
+}
+function buildLinks(){
+linksBtn=document.createElement("button");
+linksBtn.type="button";
+linksBtn.id="linksTab";
+linksBtn.className="studio-tab links-tab";
+linksBtn.setAttribute("aria-pressed","false");
+linksBtn.innerHTML=CHAIN+"<span>দরকারি লিংক (Dorkari Links)</span>";
+linksBtn.addEventListener("click",function(){setLinks(true);});
+
+linksSec=document.createElement("section");
+linksSec.id="linksSection";
+linksSec.setAttribute("aria-label","দরকারি লিংক (Dorkari Links)");
+linksSec.hidden=true;
+linksSec.innerHTML='<div class="links-wrap"><div class="links-inner">'
++'<div class="links-head"><span class="links-head-icon">'+CHAIN+'</span>'
++'<div><h2>দরকারি লিংক (Dorkari Links)</h2>'
++'<p>সরকারি সেবা, ভিসা, রেজাল্ট, বিলসহ দরকারি ওয়েবসাইট — লিংকে ক্লিক করলেই নতুন ট্যাবে খুলবে।</p></div>'
++'<span class="links-count" aria-live="polite"></span></div>'
++'<div class="links-searchbar"><label class="links-search">'
++'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5"/></svg>'
++'<input type="search" placeholder="লিংক খুঁজুন — যেমন: জন্ম নিবন্ধন, NID, ভিসা, রেজাল্ট" aria-label="নাম দিয়ে লিংক খুঁজুন" autocomplete="off">'
++'<button type="button" class="links-clear" hidden>মুছুন</button>'
++'</label>'
++'<div class="links-chips" role="group" aria-label="ক্যাটাগরি অনুযায়ী লিংক দেখুন"></div></div>'
++'<div class="links-grid"></div>'
++'<div class="links-empty" hidden>এই খোঁজে কোনো লিংক পাওয়া যায়নি।<br>অন্য নাম লিখুন বা অন্য ক্যাটাগরি বেছে দেখুন।</div>'
++'</div></div>';
+
+els.count=linksSec.querySelector(".links-count");
+els.search=linksSec.querySelector(".links-search input");
+els.clear=linksSec.querySelector(".links-clear");
+els.empty=linksSec.querySelector(".links-empty");
+var grid=linksSec.querySelector(".links-grid");
+linkItems=LINKS.map(function(pair){
+var a=document.createElement("a");
+a.className="link-item";
+a.href=pair[1];
+a.target="_blank";
+a.rel="noopener noreferrer";
+var icon=document.createElement("span");
+icon.className="link-item-icon";
+icon.innerHTML=CHAIN;
+var text=document.createElement("span");
+text.className="link-item-text";
+var name=document.createElement("span");
+name.className="link-item-name";
+name.textContent=pair[0];
+var domain=document.createElement("span");
+domain.className="link-item-domain";
+domain.textContent=domainOf(pair[1]);
+text.appendChild(name);
+text.appendChild(domain);
+a.appendChild(icon);
+a.appendChild(text);
+grid.appendChild(a);
+return {name:pair[0],cat:pair[2],el:a};
+});
+var chipsBox=linksSec.querySelector(".links-chips");
+CATS.forEach(function(c){
+var n=c[0]==="all"?LINKS.length
+:LINKS.filter(function(x){return x[2]===c[0];}).length;
+var chip=document.createElement("button");
+chip.type="button";
+chip.className="links-chip";
+chip.dataset.cat=c[0];
+chip.textContent=c[1]+" ("+bn(n)+")";
+chip.setAttribute("aria-pressed",c[0]===activeCat?"true":"false");
+chip.addEventListener("click",function(){
+activeCat=c[0];
+var all=chipsBox.querySelectorAll(".links-chip");
+for(var j=0;j<all.length;j++)
+all[j].setAttribute("aria-pressed",
+all[j].dataset.cat===activeCat?"true":"false");
+filterLinks();
+});
+chipsBox.appendChild(chip);
+});
+els.search.addEventListener("input",filterLinks);
+els.clear.addEventListener("click",function(){
+els.search.value="";
+filterLinks();
+els.search.focus();
+});
+updateCount(LINKS.length,"");
+}
+function applyLinks(){
+document.body.classList.toggle("links-open",linksOpen);
+if(linksSec&&linksSec.hidden===linksOpen)linksSec.hidden=!linksOpen;
+setPressed(linksBtn,linksOpen?"true":"false");
+if(linksOpen){
+var tabs=document.querySelectorAll(".studio-tab:not(.links-tab)");
+for(var i=0;i<tabs.length;i++)setPressed(tabs[i],"false");
+}
+}
+function setLinks(open,clickedTab){
+linksOpen=open;
+applyLinks();
+if(!open&&clickedTab){
+var tabs=document.querySelectorAll(".studio-tab:not(.links-tab)");
+for(var i=0;i<tabs.length;i++)
+setPressed(tabs[i],tabs[i]===clickedTab?"true":"false");
+setPressed(linksBtn,"false");
+}
+}
+/* এই টুল খোলা অবস্থায় অন্য ট্যাবে ক্লিক: টুল বন্ধ, বাকিটা আগের মতোই */
+document.addEventListener("click",function(e){
+if(!linksOpen)return;
+var t=e.target.closest?e.target.closest(".studio-tab:not(.links-tab)"):null;
+if(t)setLinks(false,t);
+},true);
+
+function ensureLinks(){
+var main=document.querySelector(".studio-main");
+var navDiv=document.querySelector(".studio-nav > div");
+if(!main||!navDiv)return;
+if(!linksBtn)buildLinks();
+var promptBtn=document.getElementById("promptTab");
+var spBtn=document.getElementById("searchableTab");
+if(!document.getElementById("linksTab")){
+if(promptBtn&&promptBtn.parentNode===navDiv){
+navDiv.insertBefore(linksBtn,promptBtn);
+}else{
+navDiv.appendChild(linksBtn);
+}
+}
+/* ক্রম ঠিক রাখা: Searchable PDF Maker -> দরকারি লিংক -> prompt */
+if(linksBtn.parentNode===navDiv){
+if(promptBtn&&promptBtn.parentNode===navDiv
+&&(linksBtn.compareDocumentPosition(promptBtn)
+&Node.DOCUMENT_POSITION_PRECEDING)){
+navDiv.insertBefore(linksBtn,promptBtn);
+}else if(spBtn&&spBtn.parentNode===navDiv
+&&(linksBtn.compareDocumentPosition(spBtn)
+&Node.DOCUMENT_POSITION_FOLLOWING)){
+if(promptBtn&&promptBtn.parentNode===navDiv){
+navDiv.insertBefore(linksBtn,promptBtn);
+}else{
+navDiv.insertBefore(linksBtn,spBtn.nextSibling);
+}
+}
+}
+if(!document.getElementById("linksSection"))main.appendChild(linksSec);
+applyLinks();
+}
+ensureLinks();
+var mo=new MutationObserver(function(){ensureLinks();});
+mo.observe(document.documentElement,{childList:true,subtree:true,
+attributes:true,attributeFilter:["aria-pressed","hidden"]});
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* ===== হোম: সব টুলের কার্ড — কার্ডে ক্লিক করলে সেই টুলের মূল কাজ খোলে,
+   ওপরের "সব টুল" বাটনে আবার কার্ডে ফেরা যায়। টুলগুলোর নিজের
+   ট্যাব/কাজ আগের মতোই; কার্ড শুধু সংশ্লিষ্ট ট্যাবে ক্লিক করে। ===== */
+var homeOpen=true;
+var homeSec=null,backBtn=null;
+
+function svgIcon(paths){
+return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" '
++'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';
+}
+var STAR='<svg class="tool-card-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
++'stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">'
++'<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>';
+var TOOLS=[
+{key:"passport",name:"পাসপোর্ট ছবি",desc:"ব্যাকগ্রাউন্ড বদলে পাসপোর্ট সাইজের ছবি",
+ icon:svgIcon('<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3.2"/>'
+ +'<path d="M6.5 19c.8-2.6 2.8-4 5.5-4s4.7 1.4 5.5 4"/>')},
+{key:"nid",name:"এনআইডি কার্ড",desc:"সামনে-পেছনে এক পেজে সাজানো",
+ icon:svgIcon('<rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8" cy="11" r="2.2"/>'
+ +'<path d="M5.2 16.5c.5-1.7 1.5-2.5 2.8-2.5s2.3.8 2.8 2.5"/><path d="M14 9.5h4.5M14 13h4.5"/>')},
+{key:"document",name:"ডকুমেন্ট ক্রপ",desc:"চার কোণা ধরে ডকুমেন্ট সোজা করা",
+ icon:svgIcon('<path d="M7 3v13a1 1 0 0 0 1 1h13"/><path d="M3 7h13a1 1 0 0 1 1 1v13"/>'
+ +'<rect x="8.5" y="8.5" width="7" height="7" rx="1"/>')},
+{key:"pdf",name:"pdf",desc:"JPG ছবি থেকে PDF বানানো",
+ icon:svgIcon('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>'
+ +'<path d="M14 2v6h6"/><path d="M8.5 17.5v-5h2a1.8 1.8 0 0 1 0 3.6h-2"/>')},
+{key:"searchable",name:"Searchable PDF Maker",desc:"ভোটার লিস্টে নাম ও পিতার নাম দিয়ে খোঁজা",
+ icon:svgIcon('<circle cx="11" cy="11" r="7" stroke-width="2.6"/>'
+ +'<path d="m21 21-4.5-4.5" stroke-width="2.6"/>')},
+{key:"links",name:"দরকারি লিংক (Dorkari Links)",desc:"সরকারি সেবাসহ ১৩৮টি দরকারি লিংক",
+ icon:svgIcon('<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>'
+ +'<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>')},
+{key:"prompt",name:"prompt",desc:"তৈরি prompt এক ক্লিকে কপি",
+ icon:svgIcon('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/>'
+ +'<path d="M8 10h8M8 13.5h5"/>')}
+];
+
+function buildHome(){
+homeSec=document.createElement("section");
+homeSec.id="toolHome";
+homeSec.setAttribute("aria-label","Tayef Telecom");
+var cards=TOOLS.map(function(t){
+return '<button type="button" class="tool-card" data-tool-key="'+t.key+'" '
++'aria-label="'+t.name+' টুল খুলুন">'+STAR
++'<span class="tool-card-icon">'+t.icon+'</span>'
++'<span class="tool-card-name">'+t.name+'</span>'
++'<span class="tool-card-desc">'+t.desc+'</span>'
++'<span class="tool-card-free"><span>FREE</span></span></button>';
+}).join("");
+homeSec.innerHTML='<div class="tool-home-wrap">'
++'<div class="tool-home-head"><h1 tabindex="-1">Tayef Telecom</h1>'
++'<p>যে টুলে কাজ করবেন, সেটিতে ক্লিক করুন — মূল কাজটি খুলে যাবে।</p></div>'
++'<div class="tool-home-grid">'+cards+'</div></div>';
+var btns=homeSec.querySelectorAll(".tool-card");
+for(var i=0;i<btns.length;i++){
+(function(btn){
+btn.addEventListener("click",function(){openTool(btn.getAttribute("data-tool-key"));});
+})(btns[i]);
+}
+backBtn=document.createElement("button");
+backBtn.type="button";
+backBtn.className="tool-home-back";
+backBtn.setAttribute("aria-label","Tayef Telecom-এ ফিরুন");
+backBtn.innerHTML=svgIcon('<path d="M19 12H5"/><path d="m11 18-6-6 6-6"/>')
++'<span>Tayef Telecom</span>';
+backBtn.addEventListener("click",goHome);
+}
+
+function findTab(key){
+if(key==="pdf")return document.getElementById("pdfTab");
+if(key==="searchable")return document.getElementById("searchableTab");
+if(key==="links")return document.getElementById("linksTab");
+if(key==="prompt")return document.getElementById("promptTab");
+var tabs=document.querySelectorAll(".studio-tab:not(.pdf-tab):not(.searchable-tab):not(.links-tab):not(.prompt-tab)");
+var order=["passport","nid","document"];
+return tabs[order.indexOf(key)]||null;
+}
+function applyHome(){
+document.body.classList.toggle("tool-home-open",homeOpen);
+if(homeSec&&homeSec.hidden===homeOpen)homeSec.hidden=!homeOpen;
+}
+function openTool(key){
+homeOpen=false;
+applyHome();
+var tab=findTab(key);
+if(tab){
+tab.click();
+try{tab.focus({preventScroll:true});}catch(e){tab.focus();}
+}
+window.scrollTo(0,0);
+}
+function goHome(){
+/* pdf/prompt খোলা থাকলে আগে বন্ধ করা (তাদের নিজের নিয়মেই),
+   নইলে তাদের পেজ-আটকানো অবস্থা হোমেও থেকে যেত।
+   কাজ হারায় না — pdf-এর ছবি ও prompt আগের মতোই থাকে। */
+if(document.body.classList.contains("pdf-open")||
+document.body.classList.contains("searchable-open")||
+document.body.classList.contains("links-open")||
+document.body.classList.contains("prompt-open")){
+var first=findTab("passport");
+if(first)first.click();
+}
+homeOpen=true;
+applyHome();
+window.scrollTo(0,0);
+var head=homeSec?homeSec.querySelector("h1"):null;
+if(head){try{head.focus({preventScroll:true});}catch(e){head.focus();}}
+}
+function ensureHome(){
+var main=document.querySelector(".studio-main");
+var nav=document.querySelector(".studio-main .studio-nav");
+var topline=document.querySelector(".shop-topline");
+if(!main||!nav)return;
+if(!homeSec)buildHome();
+if(homeSec.parentNode!==main){
+main.insertBefore(homeSec,nav.nextSibling);
+}
+if(topline&&backBtn.parentNode!==topline){
+topline.appendChild(backBtn);
+}
+applyHome();
+}
+ensureHome();
+var mo=new MutationObserver(function(){ensureHome();});
+mo.observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
 </body>
